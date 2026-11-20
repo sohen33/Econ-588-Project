@@ -14,27 +14,27 @@ The project first compares the estimators under a baseline DGP. It then changes 
 
 The simulated outcome is investment relative to existing capital:
 
-\[
+$$
 Y_i = \frac{I_i}{K_i}
 = \frac{A_i^{\alpha} - 1 + s_i - u_i}{\phi},
-\]
+$$
 
-where \(A_i\) is productivity, \(s_i\) is the investment subsidy, and \(u_i\) is an unobserved investment-cost shock. The structural parameters of interest are \(\theta=(\alpha,\phi)'\).
+where $A_i$ is productivity, $s_i$ is the investment subsidy, and $u_i$ is an unobserved investment-cost shock. The structural parameters of interest are $\theta=(\alpha,\phi)'$.
 
 The GMM estimator uses moments of the form
 
-\[
+$$
 E\left[Z_i\left(A_i^{\alpha}-1+s_i-\phi Y_i\right)\right]=0,
-\]
+$$
 
-with instruments such as \(Z_i=(1,A_i,s_i)'\). Under the baseline DGP, the shock is normally distributed conditional on observed variables; the baseline MLE uses that normality assumption. The simulation then varies the DGP while recording how each estimator performs.
+with instruments such as $Z_i=(1,A_i,s_i)'$. Under the baseline DGP, the shock is normally distributed conditional on observed variables; the baseline MLE uses that normality assumption. The simulation then varies the DGP while recording how each estimator performs.
 
 ## Project workflow
 
 1. Set the model parameters, sample size, simulation count, and random seed.
 2. Generate productivity, capital, subsidy assignment, and investment shocks.
 3. Construct the simulated investment outcome under the selected DGP.
-4. Estimate \((\alpha,\phi)\) by GMM and estimate the model by MLE.
+4. Estimate $(\alpha,\phi)$ by GMM and estimate the model by MLE.
 5. Repeat across Monte Carlo replications and DGP scenarios; save estimates, standard errors, and convergence information.
 6. Summarize bias, dispersion, inference, and convergence.
 7. In the subsidy experiment, compare the structural models' predicted subsidy effects with the reduced-form OLS treatment effect.
