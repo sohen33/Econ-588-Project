@@ -1,0 +1,48 @@
+# Data files: keep source and derived datasets out of Git by default
+data/*
+!data/**/
+!data/**/.gitkeep
+*.dta
+*.dta.gz
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.parquet
+
+# Stata outputs and temporary files
+*.log
+*.smcl
+*.ster
+*.gph
+*.stswp
+*.tmp
+
+# Generated results (commit selected final figures/tables intentionally if appropriate)
+output/*
+!output/**/
+!output/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
