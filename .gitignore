@@ -1,36 +1,29 @@
-# Data files: keep source and derived datasets out of Git by default
-data/*
-!data/**/
-!data/**/.gitkeep
+# Generated simulation datasets and intermediate Stata data
+data/simulated/*
+!data/simulated/.gitkeep
 *.dta
 *.dta.gz
-*.csv
-*.xlsx
-*.xls
-*.sav
-*.parquet
-
-# Stata outputs and temporary files
-*.log
-*.smcl
 *.ster
-*.gph
 *.stswp
 *.tmp
 
-# Generated results (commit selected final figures/tables intentionally if appropriate)
-output/*
-!output/**/
-!output/**/.gitkeep
+# Monte Carlo replication-level output can be large
+results/monte_carlo/*
+!results/monte_carlo/.gitkeep
 
-# Python
+# Stata logs and graphs generated while running scripts
+*.log
+*.smcl
+*.gph
+
+# Python, if used for supporting analysis
 __pycache__/
 *.py[cod]
 .venv/
 venv/
 .ipynb_checkpoints/
 
-# R
+# R, if used for supporting analysis
 .Rhistory
 .RData
 .Rproj.user/
