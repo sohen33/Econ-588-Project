@@ -4,6 +4,7 @@ from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
 
+# Define objective function
 def gmm_objective(params, data, W):
   alpha, phi = params
 
@@ -19,6 +20,15 @@ def gmm_objective(params, data, W):
   return g_bar @ W @ g_bar
 
 
+# Minimize objective function
 def gmm_minimization(data, W):
   start = np.array([0.5, 0.5])
+
+  result = minimize(gmm_objective, x0=start, args=(data, W), method='BFGS')
+
+  if not result.success:
+      raise RuntimeError(result.message)
+  
+  alpha, phi = result.x
+  return alpha, phi
 
