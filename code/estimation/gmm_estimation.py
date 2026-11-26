@@ -1,5 +1,4 @@
 """GMM estimation function for the Econ 588 firm-investment project."""
-
 from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
@@ -40,3 +39,8 @@ def gmm_minimization(data, W):
     alpha, phi = result.x
     return alpha, phi
 
+def main():
+  pass
+
+if __name__ == "__main__":
+   main()
