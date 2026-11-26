@@ -20,15 +20,23 @@ def gmm_objective(params, data, W):
   return g_bar @ W @ g_bar
 
 
+
 # Minimize objective function
 def gmm_minimization(data, W):
-  start = np.array([0.5, 0.5])
+    start = np.array([0.5, 0.5])
+    bounds = [(1e-8, None), (1e-8, None)]  # alpha > 0, phi > 0
 
-  result = minimize(gmm_objective, x0=start, args=(data, W), method='BFGS')
+    result = minimize(
+        gmm_objective,
+        x0=start,
+        args=(data, W),
+        method="L-BFGS-B",
+        bounds=bounds,
+    )
 
-  if not result.success:
-      raise RuntimeError(result.message)
-  
-  alpha, phi = result.x
-  return alpha, phi
+    if not result.success:
+        raise RuntimeError(result.message)
+
+    alpha, phi = result.x
+    return alpha, phi
 

@@ -50,7 +50,7 @@ def generate_2(n, alpha_true, phi_true, sigma_u, rng):
     Y_unconstrained = (A**alpha_true - 1 + s - u) / phi_true
     Y_cap = B / ((1 - s) * K)
 
-    Y = np.maximum(0, np.minimum(Y_cap, Y_unconstrained))
+    Y = np.minimum(Y_cap, Y_unconstrained)
 
     constraint_binds = (Y_unconstrained > Y_cap).astype(int)
     percent_constrained = constraint_binds.mean()
