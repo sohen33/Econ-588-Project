@@ -1,0 +1,24 @@
+"""GMM estimation function for the Econ 588 firm-investment project."""
+
+from scipy.optimize import minimize
+import pandas as pd
+import numpy as np
+
+def gmm_objective(params, data, W):
+  alpha, phi = params
+
+  A = data["A"].tonumpy(copy=True)
+  s = data["s"].tonumpy(copy=True)
+  Y = data["Y"].tonumpy(copy=True)
+
+  epsilon = A**alpha - 1 + s - phi * Y
+
+  g = np.column_stack((epsilon, A * epsilon, s * epsilon))
+  g_bar = np.mean(g, axis=0)
+
+  return g_bar @ W @ g_bar
+
+
+def gmm_minimization(data, W):
+  start = np.array([0.5, 0.5])
+
