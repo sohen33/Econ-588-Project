@@ -176,4 +176,4 @@ if __name__ == "__main__":
     alpha_true = 0.75
     phi_true = 1.5
     sigma_u = 0.1
-    data = generate_2(10_000, alpha_true, phi_true, sigma_u, rng)
+    data = generate_2(10000, alpha_true, phi_true, sigma_u, rng)

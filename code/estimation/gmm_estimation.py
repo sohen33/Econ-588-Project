@@ -3,8 +3,8 @@ from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
 
-# Define objective function
-def gmm_objective(params, data, W):
+# Moment conditions function
+def gmm_moment(params, data):
   alpha, phi = params
 
   A = data["A"].tonumpy(copy=True)
@@ -13,10 +13,17 @@ def gmm_objective(params, data, W):
 
   epsilon = A**alpha - 1 + s - phi * Y
 
-  g = np.column_stack((epsilon, A * epsilon, s * epsilon))
-  g_bar = np.mean(g, axis=0)
+  m = np.column_stack((epsilon, A * epsilon, s * epsilon))
 
-  return g_bar @ W @ g_bar
+  return m
+
+# Define objective function
+def gmm_objective(params, data, W):
+
+  m = gmm_moment(params, data)
+  m_bar = np.mean(m, axis=0)
+
+  return m_bar @ W @ m_bar
 
 
 
@@ -38,9 +45,3 @@ def gmm_minimization(data, W):
 
     alpha, phi = result.x
     return alpha, phi
-
-def main():
-  pass
-
-if __name__ == "__main__":
-   main()
