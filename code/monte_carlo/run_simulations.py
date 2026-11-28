@@ -139,6 +139,56 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
 
 
 
+# Scenario 5
+def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subsidy):
+  results = []
+
+  for _ in range(n_iter):
+    data = generate_5(n_obs, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
+
+    # Set first weighting matrix as the identity matrix
+    W0 = np.eye(3)
+    alpha_1, phi_1 = gmm_minimization(data, W0)
+
+    # Calculate the moment covariance at the first-step estimates
+    m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
+    S_hat = (m.T @ m) / len(data) # (3, 3)
+    W1 = np.linalg.inv(S_hat) # Optimal weighting matrix for gmm calculation
+
+    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+
+    # Calculate OLS coefficient
+    X = data["T"].to_numpy()
+    X = np.column_stack([np.ones(X.shape[0]), X])
+    Y = data["Y"].to_numpy()
+
+    beta = (np.linalg.inv(X.T @ X)) @ (X.T @ Y)
+    beta_1 = beta[1]
+
+    results.append({
+        "alpha_true": alpha_true,
+        "phi_true": phi_true,
+        "sigma_u_true": sigma_u,
+        "alpha_mle": alpha_mle,
+        "phi_mle": phi_mle,
+        "sigma_u_mle": sigma_mle,
+        "alpha_gmm": alpha_gmm,
+        "phi_gmm": phi_gmm,
+        "beta1_ols": beta_1,
+    })
+
+  results = pd.DataFrame(results)
+  results['beta1_gmm'] = size_of_subsidy / results['phi_gmm']
+  results['beta1_mle'] = size_of_subsidy / results['phi_mle']
+  results['beta1_true'] = size_of_subsidy / results['phi_true']
+
+  return results
+
+
+
+
+
 if __name__ == "__main__":
   n_iter = 1000
   n_obs = 1000
@@ -146,11 +196,12 @@ if __name__ == "__main__":
   alpha_true = 0.75
   phi_true = 1.5
   sigma_u = 0.1
-  strength_of_violation = 0.5 # Positive implies positive correlation of u and A
+  strength_of_violation = 0.5 # Scenario 4: Positive implies positive correlation of u and A
+  size_of_subsidy = 0.2
 
-  data = simulation_4(n_iter, n_obs, alpha_true, phi_true, sigma_u, rng, strength_of_violation)
+  data = simulation_5(n_iter, n_obs, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
 
-  data.to_csv("final_data_scenario4.csv", index=False)
+  data.to_csv("final_data_scenario5.csv", index=False)
 
   print("done")
 
