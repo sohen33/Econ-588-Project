@@ -7,9 +7,9 @@ import numpy as np
 def gmm_moment(params, data):
   alpha, phi = params
 
-  A = data["A"].tonumpy(copy=True)
-  s = data["s"].tonumpy(copy=True)
-  Y = data["Y"].tonumpy(copy=True)
+  A = data["A"].to_numpy(copy=True)
+  s = data["s"].to_numpy(copy=True)
+  Y = data["Y"].to_numpy(copy=True)
 
   epsilon = A**alpha - 1 + s - phi * Y
 

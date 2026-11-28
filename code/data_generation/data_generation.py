@@ -55,7 +55,7 @@ def generate_2(n, alpha_true, phi_true, sigma_u, rng):
     constraint_binds = (Y_unconstrained > Y_cap).astype(int)
     percent_constrained = constraint_binds.mean()
 
-    print(percent_constrained)
+    # print(percent_constrained)
 
     I = K * Y
 
