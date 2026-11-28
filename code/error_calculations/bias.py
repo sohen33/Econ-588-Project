@@ -53,3 +53,5 @@ add_metrics(data, 5, "GMM", "beta1", "beta1_gmm", "beta1_true")
 add_metrics(data, 5, "OLS", "beta1", "beta1_ols", "beta1_true")
 
 summary_table = pd.DataFrame(table)
+
+summary_table.to_csv("summary_table.csv", index=False)

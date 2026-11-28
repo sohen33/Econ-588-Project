@@ -87,11 +87,7 @@ def generate_3(n, alpha_true, phi_true, sigma_u, rng):
 
     df_t = 5  # degrees of freedom
     # Scale to preserve the shock variance and isolate the distribution change.
-    u = (
-        sigma_u
-        * rng.standard_t(df_t, size=n)
-        / np.sqrt(df_t / (df_t - 2))
-    )
+    u = (sigma_u * rng.standard_t(df_t, size=n) / np.sqrt(df_t / (df_t - 2)))
 
     Y = (A**alpha_true - 1 + s - u) / phi_true
     I = K * Y
