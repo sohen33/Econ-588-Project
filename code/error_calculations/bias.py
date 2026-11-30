@@ -65,6 +65,7 @@ alpha_table = alpha_table[['bias_scenario_1', 'std_dev_scenario_1', 'median_abs_
                           'bias_scenario_3', 'std_dev_scenario_3', 'median_abs_dev_scenario_3', 'median_abs_error_scenario_3',
                           'bias_scenario_4', 'std_dev_scenario_4', 'median_abs_dev_scenario_4', 'median_abs_error_scenario_4',]]
 alpha_table.to_csv("alpha_table.csv", index=True)
+print(f"Alpha Table:\n {alpha_table.to_latex()}")
 
 # Phi
 phi_table = summary_table[summary_table['parameter'] == 'phi']
@@ -75,9 +76,11 @@ phi_table = phi_table[['bias_scenario_1', 'std_dev_scenario_1', 'median_abs_dev_
                           'bias_scenario_3', 'std_dev_scenario_3', 'median_abs_dev_scenario_3', 'median_abs_error_scenario_3',
                           'bias_scenario_4', 'std_dev_scenario_4', 'median_abs_dev_scenario_4', 'median_abs_error_scenario_4',]]
 phi_table.to_csv("phi_table.csv", index=True)
+print(f"Phi Table:\n {phi_table.to_latex()}")
 
 # Beta1
 beta1_table = summary_table[summary_table['parameter'] == 'beta1']
 beta1_table = beta1_table.drop(['scenario', 'parameter'], axis=1)
 beta1_table = beta1_table.reset_index(drop=True)
 beta1_table.to_csv("beta1_table.csv", index=False)
+print(f"Beta1 Table:\n {beta1_table.to_latex()}")

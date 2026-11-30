@@ -2,8 +2,11 @@
 
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{threeparttable}
 \usepackage{setspace}
 \usepackage{natbib}
 \usepackage[hidelinks]{hyperref}
@@ -28,6 +31,89 @@ Firm Investment Model
 \section{Econometric Methods}
 
 \section{Results}
+
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo performance for $\alpha$ and $\phi$}
+\label{tab:parameter_results}
+\begin{threeparttable}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}l*{8}{r}}
+\toprule
+& & \multicolumn{4}{c}{$\alpha$}
+& \multicolumn{4}{c}{$\phi$} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+Scenario & Estimator
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error}
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error} \\
+\midrule
+\multirow{2}{2.8cm}{\raggedright Baseline} & GMM
+& 0.0006 & 0.0265 & 0.0171 & 0.0171
+& 0.0018 & 0.0521 & 0.0340 & 0.0337 \\
+  & MLE
+& 0.0013 & 0.0256 & 0.0171 & 0.0174
+& 0.0033 & 0.0503 & 0.0342 & 0.0339 \\
+\addlinespace
+\multirow{2}{2.8cm}{\raggedright Financing constraint} & GMM
+& -0.0524 & 0.0203 & 0.0145 & 0.0520
+& -0.0135 & 0.0365 & 0.0254 & 0.0264 \\
+  & MLE
+& -0.0576 & 0.0198 & 0.0139 & 0.0570
+& -0.0199 & 0.0355 & 0.0252 & 0.0274 \\
+\addlinespace
+\multirow{2}{2.8cm}{\raggedright Incorrect shock distribution} & GMM
+& -0.0012 & 0.0275 & 0.0188 & 0.0192
+& -0.0016 & 0.0551 & 0.0366 & 0.0380 \\
+  & MLE
+& -0.0005 & 0.0269 & 0.0180 & 0.0183
+& -0.0002 & 0.0537 & 0.0356 & 0.0366 \\
+\addlinespace
+\multirow{2}{2.8cm}{\raggedright Conditional mean violation} & GMM
+& -0.6301 & 0.0107 & 0.0072 & 0.6299
+& -0.9358 & 0.0172 & 0.0118 & 0.9354 \\
+  & MLE
+& -0.5566 & 0.0117 & 0.0058 & 0.5579
+& -0.7902 & 0.0165 & 0.0097 & 0.7917 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} \textbf{Baseline}: Normally distributed mean-zero shocks and no financing constraint.
+\textbf{Financing constraint}: A firm-specific financing cap limits investment, misspecifying estimators that assume unconstrained choices.
+\textbf{Incorrect shock distribution}: Shocks follow a variance-matched Student's \(t\) distribution, while MLE assumes normality.
+\textbf{Conditional mean violation}: The shock depends on productivity \(A\), so its conditional mean is not zero.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Randomized subsidy experiment: Monte Carlo performance for the subsidy-effect estimate $\beta_1$}
+\label{tab:beta1_results}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+Estimator & Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error} \\
+\midrule
+MLE & 0.0002 & 0.0034 & 0.0023 & 0.0023 \\
+GMM & 0.0003 & 0.0034 & 0.0023 & 0.0023 \\
+OLS & 0.0004 & 0.0107 & 0.0072 & 0.0072 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} \textbf{Randomized subsidy experiment:} Firms are randomly assigned a subsidy,
+allowing comparison of the OLS reduced-form treatment effect with the effects implied by MLE and GMM.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
 
 \section{Conclusion}
 
