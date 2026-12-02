@@ -3,6 +3,7 @@ from estimation.mle_estimation import mle_minimization
 from data_generation.data_generation import generate_1, generate_2, generate_3, generate_4, generate_5
 import numpy as np
 import pandas as pd
+import numdifftools as nd
 
 
 # Scenario 1
@@ -21,18 +22,24 @@ def simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
     S_hat = (m.T @ m) / len(data) # (3, 3)
     W1 = np.linalg.inv(S_hat)
 
-    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
-    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+    alpha_mle, phi_mle, sigma_mle, se_alpha_mle, se_phi_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm, se_alpha_gmm, se_phi_gmm = gmm_minimization(data, W1)
 
     results.append({
         "alpha_true": alpha_true,
         "phi_true": phi_true,
         "sigma_u_true": sigma_u,
+
         "alpha_mle": alpha_mle,
+        "se_alpha_mle": se_alpha_mle,
         "phi_mle": phi_mle,
+        "se_phi_mle": se_phi_mle,
         "sigma_u_mle": sigma_mle,
+
         "alpha_gmm": alpha_gmm,
+        "se_alpha_gmm": se_alpha_gmm,
         "phi_gmm": phi_gmm,
+        "se_phi_gmm": se_phi_gmm,
     })
 
   return pd.DataFrame(results)
@@ -54,18 +61,24 @@ def simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
     S_hat = (m.T @ m) / len(data) # (3, 3)
     W1 = np.linalg.inv(S_hat)
 
-    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
-    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+    alpha_mle, phi_mle, sigma_mle, se_alpha_mle, se_phi_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm, se_alpha_gmm, se_phi_gmm = gmm_minimization(data, W1)
 
     results.append({
         "alpha_true": alpha_true,
         "phi_true": phi_true,
         "sigma_u_true": sigma_u,
+
         "alpha_mle": alpha_mle,
+        "se_alpha_mle": se_alpha_mle,
         "phi_mle": phi_mle,
+        "se_phi_mle": se_phi_mle,
         "sigma_u_mle": sigma_mle,
+
         "alpha_gmm": alpha_gmm,
+        "se_alpha_gmm": se_alpha_gmm,
         "phi_gmm": phi_gmm,
+        "se_phi_gmm": se_phi_gmm,
     })
 
   return pd.DataFrame(results)
@@ -87,18 +100,24 @@ def simulation_3(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
     S_hat = (m.T @ m) / len(data) # (3, 3)
     W1 = np.linalg.inv(S_hat) # Optimal weighting matrix for gmm calculation
 
-    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
-    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+    alpha_mle, phi_mle, sigma_mle, se_alpha_mle, se_phi_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm, se_alpha_gmm, se_phi_gmm = gmm_minimization(data, W1)
 
     results.append({
         "alpha_true": alpha_true,
         "phi_true": phi_true,
         "sigma_u_true": sigma_u,
+
         "alpha_mle": alpha_mle,
+        "se_alpha_mle": se_alpha_mle,
         "phi_mle": phi_mle,
+        "se_phi_mle": se_phi_mle,
         "sigma_u_mle": sigma_mle,
+
         "alpha_gmm": alpha_gmm,
+        "se_alpha_gmm": se_alpha_gmm,
         "phi_gmm": phi_gmm,
+        "se_phi_gmm": se_phi_gmm,
     })
 
   return pd.DataFrame(results)
@@ -121,18 +140,24 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
     S_hat = (m.T @ m) / len(data) # (3, 3)
     W1 = np.linalg.inv(S_hat) # Optimal weighting matrix for gmm calculation
 
-    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
-    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+    alpha_mle, phi_mle, sigma_mle, se_alpha_mle, se_phi_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm, se_alpha_gmm, se_phi_gmm = gmm_minimization(data, W1)
 
     results.append({
         "alpha_true": alpha_true,
         "phi_true": phi_true,
         "sigma_u_true": sigma_u,
+
         "alpha_mle": alpha_mle,
+        "se_alpha_mle": se_alpha_mle,
         "phi_mle": phi_mle,
+        "se_phi_mle": se_phi_mle,
         "sigma_u_mle": sigma_mle,
+
         "alpha_gmm": alpha_gmm,
+        "se_alpha_gmm": se_alpha_gmm,
         "phi_gmm": phi_gmm,
+        "se_phi_gmm": se_phi_gmm,
     })
 
   return pd.DataFrame(results)
@@ -155,8 +180,8 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
     S_hat = (m.T @ m) / len(data) # (3, 3)
     W1 = np.linalg.inv(S_hat) # Optimal weighting matrix for gmm calculation
 
-    alpha_mle, phi_mle, sigma_mle = mle_minimization(data)
-    alpha_gmm, phi_gmm = gmm_minimization(data, W1)
+    alpha_mle, phi_mle, sigma_mle, se_alpha_mle, se_phi_mle = mle_minimization(data)
+    alpha_gmm, phi_gmm, se_alpha_gmm, se_phi_gmm = gmm_minimization(data, W1)
 
     # Calculate OLS coefficient
     X = data["T"].to_numpy()
@@ -171,10 +196,14 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
         "phi_true": phi_true,
         "sigma_u_true": sigma_u,
         "alpha_mle": alpha_mle,
+        "se_alpha_mle": se_alpha_mle,
         "phi_mle": phi_mle,
+        "se_phi_mle": se_phi_mle,
         "sigma_u_mle": sigma_mle,
         "alpha_gmm": alpha_gmm,
+        "se_alpha_gmm": se_alpha_gmm,
         "phi_gmm": phi_gmm,
+        "se_phi_gmm": se_phi_gmm,
         "beta1_ols": beta_1,
     })
 

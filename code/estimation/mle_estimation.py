@@ -3,6 +3,7 @@
 from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
+import numdifftools as nd
 
 # Define MLE objective function
 def mle_objective(params, data):
@@ -34,9 +35,15 @@ def mle_minimization(data):
       method="L-BFGS-B",
       bounds=bounds,
   )
-
   if not result.success:
       raise RuntimeError(result.message)
 
   alpha, phi, sigma_u = result.x
-  return alpha, phi, sigma_u
+
+  # Calculate the standard errors for the estimate under assumptions being met (-H^-1)
+  params_hat = [alpha, phi, sigma_u]
+  hessian_nll = nd.Hessian(lambda params: mle_objective(params, data))(params_hat)
+  cov_matrix = np.linalg.inv(hessian_nll)
+  se_alpha, se_phi, se_sigma_u = np.sqrt(np.diag(cov_matrix))
+  
+  return alpha, phi, sigma_u, se_alpha, se_phi
