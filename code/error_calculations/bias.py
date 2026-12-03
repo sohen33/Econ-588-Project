@@ -169,7 +169,7 @@ beta1_table.to_csv(DATA_DIR / "beta1_table.csv", index=False)
 
 write_latex_table(
     alpha_phi_table,
-    DATA_DIR / "summary_table.tex",
+    DATA_DIR / "alpha_phi_table.tex",
     grouped_parameters=True,
 )
 write_latex_table(
