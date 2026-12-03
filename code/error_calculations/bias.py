@@ -1,86 +1,181 @@
-import numpy as np
+"""Summarize Monte Carlo performance and inference coverage."""
+
+from pathlib import Path
+
 import pandas as pd
 
-table = []
 
-def add_metrics(data, scenario, estimator, parameter, estimate_col, true_col):
-    estimates = data[estimate_col].to_numpy()
-    true_values = data[true_col].to_numpy()
-    errors = estimates - true_values
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = PROJECT_ROOT / "data"
 
-    table.append({
-        "scenario": scenario,
-        "estimator": estimator,
-        "parameter": parameter,
-        "bias": np.mean(errors),
-        "std_dev": np.std(estimates, ddof=1),
-        "median_abs_dev": np.median(np.abs(estimates - np.median(estimates))),
-        "median_abs_error": np.median(np.abs(errors)),
-    })
+SCENARIOS = [
+    (1, "Baseline", "final_data_scenario1.csv"),
+    (2, "Financing constraint", "final_data_scenario2.csv"),
+    (3, "Incorrect shock distribution", "final_data_scenario3.csv"),
+    (4, "Conditional mean violation", "final_data_scenario4.csv"),
+]
 
-# Scenario 1
-data = pd.read_csv(r"data/final_data_scenario1.csv")
-add_metrics(data, 1, "MLE", "alpha", "alpha_mle", "alpha_true")
-add_metrics(data, 1, "MLE", "phi",   "phi_mle",   "phi_true")
-add_metrics(data, 1, "GMM", "alpha", "alpha_gmm", "alpha_true")
-add_metrics(data, 1, "GMM", "phi",   "phi_gmm",   "phi_true")
+METRIC_ORDER = [
+    "bias",
+    "std_dev",
+    "median_abs_dev",
+    "median_abs_error",
+    "avg_theoretical_se",
+    "coverage",
+]
 
-# Scenario 2
-data = pd.read_csv(r"data/final_data_scenario2.csv")
-add_metrics(data, 2, "MLE", "alpha", "alpha_mle", "alpha_true")
-add_metrics(data, 2, "MLE", "phi",   "phi_mle",   "phi_true")
-add_metrics(data, 2, "GMM", "alpha", "alpha_gmm", "alpha_true")
-add_metrics(data, 2, "GMM", "phi",   "phi_gmm",   "phi_true")
+METRIC_LABELS = {
+    "bias": "Bias",
+    "std_dev": "Std. dev.",
+    "median_abs_dev": "Median abs. dev.",
+    "median_abs_error": "Median abs. error",
+    "avg_theoretical_se": "Avg. theoretical SE",
+    "coverage": "Coverage",
+}
 
-# Scenario 3
-data = pd.read_csv(r"data/final_data_scenario3.csv")
-add_metrics(data, 3, "MLE", "alpha", "alpha_mle", "alpha_true")
-add_metrics(data, 3, "MLE", "phi",   "phi_mle",   "phi_true")
-add_metrics(data, 3, "GMM", "alpha", "alpha_gmm", "alpha_true")
-add_metrics(data, 3, "GMM", "phi",   "phi_gmm",   "phi_true")
 
-# Scenario 4
-data = pd.read_csv(r"data/final_data_scenario4.csv")
-add_metrics(data, 4, "MLE", "alpha", "alpha_mle", "alpha_true")
-add_metrics(data, 4, "MLE", "phi",   "phi_mle",   "phi_true")
-add_metrics(data, 4, "GMM", "alpha", "alpha_gmm", "alpha_true")
-add_metrics(data, 4, "GMM", "phi",   "phi_gmm",   "phi_true")
+def summarize(data, estimate_col, true_col, se_col, coverage_col):
+    """Return Monte Carlo metrics for one estimator and parameter."""
+    estimates = data[estimate_col]
+    errors = estimates - data[true_col]
 
-# Scenario 5
-data = pd.read_csv(r"data/final_data_scenario5.csv")
-add_metrics(data, 5, "MLE", "beta1", "beta1_mle", "beta1_true")
-add_metrics(data, 5, "GMM", "beta1", "beta1_gmm", "beta1_true")
-add_metrics(data, 5, "OLS", "beta1", "beta1_ols", "beta1_true")
+    return {
+        "bias": errors.mean(),
+        "std_dev": estimates.std(ddof=1),
+        "median_abs_dev": (estimates - estimates.median()).abs().median(),
+        "median_abs_error": errors.abs().median(),
+        "avg_theoretical_se": data[se_col].mean(),
+        "coverage": data[coverage_col].mean(),
+    }
 
-summary_table = pd.DataFrame(table)
-summary_table.to_csv("summary_table.csv", index=False)
 
-# Split into three tables (one for each parameter)
-# Alpha
-alpha_table = summary_table[summary_table['parameter'] == 'alpha']
-alpha_table = alpha_table.pivot(index='estimator', columns='scenario', values=['bias', 'std_dev', 'median_abs_dev', 'median_abs_error'])
-alpha_table.columns = [f"{metric}_scenario_{scenario}" for metric, scenario in alpha_table.columns]
-alpha_table = alpha_table[['bias_scenario_1', 'std_dev_scenario_1', 'median_abs_dev_scenario_1', 'median_abs_error_scenario_1',
-                          'bias_scenario_2', 'std_dev_scenario_2', 'median_abs_dev_scenario_2', 'median_abs_error_scenario_2',
-                          'bias_scenario_3', 'std_dev_scenario_3', 'median_abs_dev_scenario_3', 'median_abs_error_scenario_3',
-                          'bias_scenario_4', 'std_dev_scenario_4', 'median_abs_dev_scenario_4', 'median_abs_error_scenario_4',]]
-alpha_table.to_csv("alpha_table.csv", index=True)
-print(f"Alpha Table:\n {alpha_table.to_latex()}")
+def require_columns(data, columns, filename):
+    missing = sorted(set(columns) - set(data.columns))
+    if missing:
+        raise ValueError(
+            f"{filename} is missing required columns: {', '.join(missing)}. "
+            "Rerun the Monte Carlo simulations to save standard errors and "
+            "coverage indicators before running bias.py."
+        )
 
-# Phi
-phi_table = summary_table[summary_table['parameter'] == 'phi']
-phi_table = phi_table.pivot(index='estimator', columns='scenario', values=['bias', 'std_dev', 'median_abs_dev', 'median_abs_error'])
-phi_table.columns = [f"{metric}_scenario_{scenario}" for metric, scenario in phi_table.columns]
-phi_table = phi_table[['bias_scenario_1', 'std_dev_scenario_1', 'median_abs_dev_scenario_1', 'median_abs_error_scenario_1',
-                          'bias_scenario_2', 'std_dev_scenario_2', 'median_abs_dev_scenario_2', 'median_abs_error_scenario_2',
-                          'bias_scenario_3', 'std_dev_scenario_3', 'median_abs_dev_scenario_3', 'median_abs_error_scenario_3',
-                          'bias_scenario_4', 'std_dev_scenario_4', 'median_abs_dev_scenario_4', 'median_abs_error_scenario_4',]]
-phi_table.to_csv("phi_table.csv", index=True)
-print(f"Phi Table:\n {phi_table.to_latex()}")
 
-# Beta1
-beta1_table = summary_table[summary_table['parameter'] == 'beta1']
-beta1_table = beta1_table.drop(['scenario', 'parameter'], axis=1)
-beta1_table = beta1_table.reset_index(drop=True)
-beta1_table.to_csv("beta1_table.csv", index=False)
-print(f"Beta1 Table:\n {beta1_table.to_latex()}")
+def make_alpha_phi_table():
+    rows = []
+
+    for scenario, label, filename in SCENARIOS:
+        data = pd.read_csv(DATA_DIR / filename)
+
+        for estimator, suffix in [("MLE", "mle"), ("GMM", "gmm")]:
+            row = {"scenario": label, "estimator": estimator}
+
+            for parameter in ["alpha", "phi"]:
+                estimate_col = f"{parameter}_{suffix}"
+                true_col = f"{parameter}_true"
+                se_col = f"se_{parameter}_{suffix}"
+                coverage_col = f"cover_{parameter}_{suffix}"
+
+                require_columns(
+                    data,
+                    [estimate_col, true_col, se_col, coverage_col],
+                    filename,
+                )
+
+                metrics = summarize(
+                    data, estimate_col, true_col, se_col, coverage_col
+                )
+                row.update(
+                    {f"{parameter}_{metric}": metrics[metric]
+                     for metric in METRIC_ORDER}
+                )
+
+            rows.append(row)
+
+    return pd.DataFrame(rows)
+
+
+def make_beta1_table():
+    filename = "final_data_scenario5.csv"
+    data = pd.read_csv(DATA_DIR / filename)
+    rows = []
+
+    for estimator, suffix in [("MLE", "mle"), ("GMM", "gmm"), ("OLS", "ols")]:
+        estimate_col = f"beta1_{suffix}"
+        se_col = f"se_beta1_{suffix}"
+        coverage_col = f"cover_beta1_{suffix}"
+
+        require_columns(
+            data,
+            [estimate_col, "beta1_true", se_col, coverage_col],
+            filename,
+        )
+
+        row = {
+            "scenario": "Randomized subsidy",
+            "estimator": estimator,
+        }
+        metrics = summarize(
+            data, estimate_col, "beta1_true", se_col, coverage_col
+        )
+        row.update(metrics)
+        rows.append(row)
+
+    return pd.DataFrame(rows)
+
+
+def write_latex_table(data, output_path, grouped_parameters):
+    """Write a LaTeX table with grouped parameter headers."""
+    if grouped_parameters:
+        columns = [("", "Scenario"), ("", "Estimator")]
+        for parameter, label in [("alpha", r"$\alpha$"), ("phi", r"$\phi$")]:
+            columns.extend(
+                (label, METRIC_LABELS[metric]) for metric in METRIC_ORDER
+            )
+        display = data.copy()
+        display.columns = pd.MultiIndex.from_tuples(columns)
+        caption = "Monte Carlo performance for alpha and phi"
+        label = "tab:mc_alpha_phi"
+    else:
+        columns = [
+            ("", "Scenario"),
+            ("", "Estimator"),
+            ("", "Bias"),
+            ("", "Std. dev."),
+            ("", "Median abs. dev."),
+            ("", "Median abs. error"),
+            ("", "Avg. theoretical SE"),
+            ("", "Coverage"),
+        ]
+        display = data.copy()
+        display.columns = pd.MultiIndex.from_tuples(columns)
+        caption = "Monte Carlo performance for beta one"
+        label = "tab:mc_beta1"
+
+    latex = display.to_latex(
+        index=False,
+        multicolumn=True,
+        multicolumn_format="c",
+        escape=False,
+        float_format="%.4f",
+        caption=caption,
+        label=label,
+    )
+    output_path.write_text(latex, encoding="utf-8")
+    print(latex)
+
+
+alpha_phi_table = make_alpha_phi_table()
+beta1_table = make_beta1_table()
+
+alpha_phi_table.to_csv(DATA_DIR / "summary_table.csv", index=False)
+beta1_table.to_csv(DATA_DIR / "beta1_table.csv", index=False)
+
+write_latex_table(
+    alpha_phi_table,
+    DATA_DIR / "summary_table.tex",
+    grouped_parameters=True,
+)
+write_latex_table(
+    beta1_table,
+    DATA_DIR / "beta1_table.tex",
+    grouped_parameters=False,
+)
