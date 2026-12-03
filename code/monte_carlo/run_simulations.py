@@ -3,7 +3,6 @@ from estimation.mle_estimation import mle_minimization
 from data_generation.data_generation import generate_1, generate_2, generate_3, generate_4, generate_5
 import numpy as np
 import pandas as pd
-import numdifftools as nd
 
 
 # Scenario 1
@@ -15,7 +14,7 @@ def simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
 
     # Set first weighting matrix as the identity matrix
     W0 = np.eye(3)
-    alpha_1, phi_1 = gmm_minimization(data, W0)
+    alpha_1, phi_1, _, _ = gmm_minimization(data, W0)
 
     # Calculate the moment covariance at the first-step estimates
     m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
@@ -54,7 +53,7 @@ def simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
 
     # Set first weighting matrix as the identity matrix
     W0 = np.eye(3)
-    alpha_1, phi_1 = gmm_minimization(data, W0)
+    alpha_1, phi_1, _, _ = gmm_minimization(data, W0)
 
     # Calculate the moment covariance at the first-step estimates
     m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
@@ -93,7 +92,7 @@ def simulation_3(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
 
     # Set first weighting matrix as the identity matrix
     W0 = np.eye(3)
-    alpha_1, phi_1 = gmm_minimization(data, W0)
+    alpha_1, phi_1, _, _ = gmm_minimization(data, W0)
 
     # Calculate the moment covariance at the first-step estimates
     m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
@@ -133,7 +132,7 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
 
     # Set first weighting matrix as the identity matrix
     W0 = np.eye(3)
-    alpha_1, phi_1 = gmm_minimization(data, W0)
+    alpha_1, phi_1, _, _ = gmm_minimization(data, W0)
 
     # Calculate the moment covariance at the first-step estimates
     m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
@@ -173,7 +172,7 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
 
     # Set first weighting matrix as the identity matrix
     W0 = np.eye(3)
-    alpha_1, phi_1 = gmm_minimization(data, W0)
+    alpha_1, phi_1, _, _ = gmm_minimization(data, W0)
 
     # Calculate the moment covariance at the first-step estimates
     m = gmm_moment((alpha_1, phi_1), data)  # (n_obs, 3)
@@ -219,7 +218,7 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
 
 
 if __name__ == "__main__":
-  n_iter = 1000
+  n_iter = 1
   n_obs = 1000
   rng = np.random.default_rng(588)
   alpha_true = 0.75
@@ -228,9 +227,10 @@ if __name__ == "__main__":
   strength_of_violation = 0.5 # Scenario 4: Positive implies positive correlation of u and A
   size_of_subsidy = 0.2
 
-  data = simulation_5(n_iter, n_obs, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
+  data = simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
+  data = simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng)
 
-  data.to_csv("final_data_scenario5.csv", index=False)
+  data.to_csv(r"C:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\datafinal_data_scenario1.csv", index=False)
 
   print("done")
 

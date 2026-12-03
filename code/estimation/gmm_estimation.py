@@ -2,6 +2,8 @@
 from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
+import numdifftools as nd
+from data_generation.data_generation import generate_1, generate_2, generate_3, generate_4, generate_5
 
 # Moment conditions function
 def gmm_moment(params, data):
@@ -13,7 +15,7 @@ def gmm_moment(params, data):
 
   epsilon = A**alpha - 1 + s - phi * Y
 
-  m = np.column_stack((epsilon, A * epsilon, s * epsilon))
+  m = np.column_stack((epsilon, A * epsilon, s * epsilon)) # Instruments 1, A, and s. Note this m var includes all obs so it is not m_i as we usually define
 
   return m
 
@@ -43,5 +45,20 @@ def gmm_minimization(data, W):
     if not result.success:
         raise RuntimeError(result.message)
 
+    # Obtain theoretical standard errors
     alpha, phi = result.x
-    return alpha, phi
+    params_hat = np.array([alpha, phi])
+
+    m = gmm_moment(params_hat, data) # (n_obs, 3)
+    m_bar = np.mean(m, axis=0) # (1, 3)
+    n_obs = m.shape[0]
+
+    G = nd.Jacobian(lambda params: np.mean(gmm_moment(params, data), axis=0))(params_hat) # (3, 2), 3 instruments, 2 parameters
+
+    sigma = 1/n_obs * (m.T @ m - np.outer(m_bar, m_bar)) # Var(m_i(Beta_hat))
+    sigma_inv = np.linalg.inv(sigma)
+    gmm_cov = np.linalg.inv(G.T @ sigma_inv @ G) / n_obs # Simplified variance formula using W_optimal
+
+    se_alpha, se_phi = np.sqrt(np.diag(gmm_cov))
+    return alpha, phi, se_alpha, se_phi
+
