@@ -1,6 +1,6 @@
 \documentclass[12pt]{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage[left=0.65in,right=0.65in,top=1in,bottom=1in]{geometry}
 \usepackage{amsmath}
 \usepackage{array}
 \usepackage{booktabs}
@@ -25,6 +25,101 @@ Firm Investment Model
 \maketitle
 
 \section{Introduction}
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo performance for $\beta_1$}
+\label{tab:mc_beta1}
+\begin{threeparttable}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}l*{6}{r}}
+\toprule
+Scenario & Estimator
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error}
+& \shortstack{Avg.\\theoretical SE}
+& Coverage \\
+\midrule
+\multirow{3}{2.8cm}{\raggedright Randomized subsidy} & MLE
+& 0.0002 & 0.0034 & 0.0023 & 0.0023 & 0.0034 & 0.9630 \\
+  & GMM
+& 0.0003 & 0.0034 & 0.0023 & 0.0023 & 0.0035 & 0.9590 \\
+  & OLS
+& 0.0004 & 0.0107 & 0.0072 & 0.0072 & 0.0110 & 0.9540 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Firms are randomly assigned a subsidy, allowing comparison of the MLE and GMM estimates with OLS.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo performance for $\alpha$ and $\phi$}
+\label{tab:mc_alpha_phi}
+\resizebox{\linewidth}{!}{%
+\begin{threeparttable}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}l*{12}{r}}
+\toprule
+& & \multicolumn{6}{c}{$\alpha$}
+& \multicolumn{6}{c}{$\phi$} \\
+\cmidrule(lr){3-8} \cmidrule(lr){9-14}
+Scenario & Estimator
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error}
+& \shortstack{Avg.\\theoretical SE}
+& Coverage
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error}
+& \shortstack{Avg.\\theoretical SE}
+& Coverage \\
+\midrule
+\multirow{2}{2.2cm}{\raggedright Baseline} & MLE
+& 0.0013 & 0.0256 & 0.0171 & 0.0174 & 0.0261 & 0.9530
+& 0.0033 & 0.0503 & 0.0342 & 0.0339 & 0.0519 & 0.9550 \\
+  & GMM
+& 0.0006 & 0.0265 & 0.0171 & 0.0171 & 0.0267 & 0.9530
+& 0.0018 & 0.0521 & 0.0340 & 0.0337 & 0.0531 & 0.9540 \\
+\addlinespace
+\multirow{2}{2.2cm}{\raggedright Financing constraint} & MLE
+& -0.0576 & 0.0198 & 0.0139 & 0.0570 & 0.0203 & 0.2100
+& -0.0199 & 0.0355 & 0.0252 & 0.0274 & 0.0375 & 0.9000 \\
+  & GMM
+& -0.0524 & 0.0203 & 0.0145 & 0.0520 & 0.0203 & 0.2890
+& -0.0135 & 0.0365 & 0.0254 & 0.0264 & 0.0363 & 0.9200 \\
+\addlinespace
+\multirow{2}{2.2cm}{\raggedright Incorrect shock distribution} & MLE
+& -0.0005 & 0.0269 & 0.0180 & 0.0183 & 0.0260 & 0.9510
+& -0.0002 & 0.0537 & 0.0356 & 0.0366 & 0.0516 & 0.9450 \\
+  & GMM
+& -0.0012 & 0.0275 & 0.0188 & 0.0192 & 0.0264 & 0.9470
+& -0.0016 & 0.0551 & 0.0366 & 0.0380 & 0.0524 & 0.9430 \\
+\addlinespace
+\multirow{2}{2.2cm}{\raggedright Conditional mean violation} & MLE
+& -0.5566 & 0.0117 & 0.0058 & 0.5579 & 0.0093 & 0.0000
+& -0.7902 & 0.0165 & 0.0097 & 0.7917 & 0.0162 & 0.0000 \\
+  & GMM
+& -0.6301 & 0.0107 & 0.0072 & 0.6299 & 0.0073 & 0.0000
+& -0.9358 & 0.0172 & 0.0118 & 0.9354 & 0.0119 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} \textbf{Baseline}: Normally distributed mean-zero shocks and no financing constraint.
+\textbf{Financing constraint}: A firm-specific financing cap limits investment.
+\textbf{Incorrect shock distribution}: Shocks follow a variance-matched Student's \(t\) distribution, while MLE assumes normality.
+\textbf{Conditional mean violation}: The shock depends on productivity \(A\), so its conditional mean is not zero.
+\end{tablenotes}
+\end{threeparttable}
+}
+\end{table}
 
 \section{Data-Generating Process}
 

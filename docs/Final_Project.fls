@@ -1,6 +1,6 @@
-PWD c:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\docs
+PWD C:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\docs
 INPUT C:\Users\soren\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\docs\Final_Project.tex
+INPUT Final_Project.tex
 OUTPUT Final_Project.log
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\tex\latex\base\article.cls
@@ -146,10 +146,10 @@ INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\cme
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\fonts\tfm\public\amsfonts\cmextra\cmex7.tfm
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmti10.tfm
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx10.tfm
+INPUT C:\Users\soren\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT .\Final_Project.bbl
 INPUT .\Final_Project.bbl
 INPUT Final_Project.bbl
-INPUT C:\Users\soren\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT Final_Project.aux
 INPUT .\Final_Project.out
 INPUT .\Final_Project.out
