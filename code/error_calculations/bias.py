@@ -47,15 +47,6 @@ def summarize(data, estimate_col, true_col, se_col, coverage_col):
     }
 
 
-def require_columns(data, columns, filename):
-    missing = sorted(set(columns) - set(data.columns))
-    if missing:
-        raise ValueError(
-            f"{filename} is missing required columns: {', '.join(missing)}. "
-            "Rerun the Monte Carlo simulations to save standard errors and "
-            "coverage indicators before running bias.py."
-        )
-
 
 def make_alpha_phi_table():
     rows = []
@@ -71,12 +62,6 @@ def make_alpha_phi_table():
                 true_col = f"{parameter}_true"
                 se_col = f"se_{parameter}_{suffix}"
                 coverage_col = f"cover_{parameter}_{suffix}"
-
-                require_columns(
-                    data,
-                    [estimate_col, true_col, se_col, coverage_col],
-                    filename,
-                )
 
                 metrics = summarize(
                     data, estimate_col, true_col, se_col, coverage_col
@@ -100,12 +85,6 @@ def make_beta1_table():
         estimate_col = f"beta1_{suffix}"
         se_col = f"se_beta1_{suffix}"
         coverage_col = f"cover_beta1_{suffix}"
-
-        require_columns(
-            data,
-            [estimate_col, "beta1_true", se_col, coverage_col],
-            filename,
-        )
 
         row = {
             "scenario": "Randomized subsidy",
@@ -163,17 +142,8 @@ def write_latex_table(data, output_path, grouped_parameters):
 
 alpha_phi_table = make_alpha_phi_table()
 beta1_table = make_beta1_table()
-
 alpha_phi_table.to_csv(DATA_DIR / "summary_table.csv", index=False)
 beta1_table.to_csv(DATA_DIR / "beta1_table.csv", index=False)
 
-write_latex_table(
-    alpha_phi_table,
-    DATA_DIR / "alpha_phi_table.tex",
-    grouped_parameters=True,
-)
-write_latex_table(
-    beta1_table,
-    DATA_DIR / "beta1_table.tex",
-    grouped_parameters=False,
-)
+write_latex_table(alpha_phi_table, DATA_DIR / "alpha_phi_table.tex", grouped_parameters=True)
+write_latex_table(beta1_table, DATA_DIR / "beta1_table.tex", grouped_parameters=False)
