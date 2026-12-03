@@ -43,16 +43,39 @@ def mle_minimization(data):
   alpha, phi, sigma_u = result.x
 
   # Calculate the standard errors for the estimate under assumptions being met (-H^-1)
-  n_obs = data.shape[0]
-  params_hat = np.array([alpha, phi, sigma_u])
+  A = data["A"].to_numpy(copy=True)
+  s = data["s"].to_numpy(copy=True)
+  Y = data["Y"].to_numpy(copy=True)
+  n_obs = len(data)
 
-  hessian_nll = nd.Hessian(lambda params: mle_objective(params, data))(params_hat) # H_total
+  q = A**alpha - 1 + s - phi * Y
+  a = A**alpha * np.log(A)
+  b = A**alpha * np.log(A)**2
 
-  H_hat = 1/n_obs * hessian_nll # H-hat
+# Hessian of -log-likelihood (in notes the hessian of the log-likelihood is written so must negate it, here we dont need to). 
+# Using analytic hessian because numerical method was giving incorrect value for 2,2 entry (sigma u, sigma_u)
+  hessian = np.array([  
+
+      [
+          np.sum(a**2 + q * b) / sigma_u**2,
+          -np.sum(a * Y) / sigma_u**2,
+          -2 * np.sum(q * a) / sigma_u**3,
+      ],
+      [
+          -np.sum(a * Y) / sigma_u**2,
+          n_obs / phi**2 + np.sum(Y**2) / sigma_u**2,
+          2 * np.sum(q * Y) / sigma_u**3,
+      ],
+      [
+          -2 * np.sum(q * a) / sigma_u**3,
+          2 * np.sum(q * Y) / sigma_u**3,
+          -n_obs / sigma_u**2 + 3 * np.sum(q**2) / sigma_u**4,
+      ],
+  ])
+
+  H_hat = 1/n_obs * hessian # H-hat
   cov_matrix = np.linalg.inv(H_hat) / n_obs
   se_alpha, se_phi, se_sigma_u = np.sqrt(np.diag(cov_matrix))
-
-  print(f"{alpha}, {phi}")
 
   return alpha, phi, sigma_u, se_alpha, se_phi
 

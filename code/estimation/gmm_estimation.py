@@ -55,7 +55,7 @@ def gmm_minimization(data, W):
 
     G = nd.Jacobian(lambda params: np.mean(gmm_moment(params, data), axis=0))(params_hat) # (3, 2), 3 instruments, 2 parameters
 
-    sigma = 1/n_obs * (m.T @ m - np.outer(m_bar, m_bar)) # Var(m_i(Beta_hat))
+    sigma = (m.T @ m) / n_obs - np.outer(m_bar, m_bar) # Var(m_i(Beta_hat))
     sigma_inv = np.linalg.inv(sigma)
     gmm_cov = np.linalg.inv(G.T @ sigma_inv @ G) / n_obs # Simplified variance formula using W_optimal
 

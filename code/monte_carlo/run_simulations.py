@@ -41,7 +41,22 @@ def simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
-  return pd.DataFrame(results)
+  results = pd.DataFrame(results)
+  results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
+  results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
+  results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
+  results["lb_phi_mle"] = results["phi_mle"] - 1.96 * results["se_phi_mle"]
+  results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
+  results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
+
+  results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
+  results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
+  results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
+  results["lb_phi_gmm"] = results["phi_gmm"] - 1.96 * results["se_phi_gmm"]
+  results["ub_phi_gmm"] = results["phi_gmm"] + 1.96 * results["se_phi_gmm"]
+  results["cover_phi_gmm"] = (results["phi_true"] > results["lb_phi_gmm"]) & (results["phi_true"] < results["ub_phi_gmm"])
+
+  return results
 
 
 # Scenario 2
@@ -80,7 +95,22 @@ def simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
-  return pd.DataFrame(results)
+  results = pd.DataFrame(results)
+  results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
+  results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
+  results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
+  results["lb_phi_mle"] = results["phi_mle"] - 1.96 * results["se_phi_mle"]
+  results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
+  results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
+
+  results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
+  results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
+  results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
+  results["lb_phi_gmm"] = results["phi_gmm"] - 1.96 * results["se_phi_gmm"]
+  results["ub_phi_gmm"] = results["phi_gmm"] + 1.96 * results["se_phi_gmm"]
+  results["cover_phi_gmm"] = (results["phi_true"] > results["lb_phi_gmm"]) & (results["phi_true"] < results["ub_phi_gmm"])
+
+  return results
 
 
 # Scenario 3
@@ -119,7 +149,22 @@ def simulation_3(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
-  return pd.DataFrame(results)
+  results = pd.DataFrame(results)
+  results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
+  results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
+  results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
+  results["lb_phi_mle"] = results["phi_mle"] - 1.96 * results["se_phi_mle"]
+  results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
+  results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
+
+  results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
+  results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
+  results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
+  results["lb_phi_gmm"] = results["phi_gmm"] - 1.96 * results["se_phi_gmm"]
+  results["ub_phi_gmm"] = results["phi_gmm"] + 1.96 * results["se_phi_gmm"]
+  results["cover_phi_gmm"] = (results["phi_true"] > results["lb_phi_gmm"]) & (results["phi_true"] < results["ub_phi_gmm"])
+
+  return results
 
 
 
@@ -159,7 +204,22 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
         "se_phi_gmm": se_phi_gmm,
     })
 
-  return pd.DataFrame(results)
+  results = pd.DataFrame(results)
+  results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
+  results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
+  results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
+  results["lb_phi_mle"] = results["phi_mle"] - 1.96 * results["se_phi_mle"]
+  results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
+  results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
+
+  results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
+  results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
+  results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
+  results["lb_phi_gmm"] = results["phi_gmm"] - 1.96 * results["se_phi_gmm"]
+  results["ub_phi_gmm"] = results["phi_gmm"] + 1.96 * results["se_phi_gmm"]
+  results["cover_phi_gmm"] = (results["phi_true"] > results["lb_phi_gmm"]) & (results["phi_true"] < results["ub_phi_gmm"])
+
+  return results
 
 
 
@@ -218,7 +278,7 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
 
 
 if __name__ == "__main__":
-  n_iter = 1
+  n_iter = 1000
   n_obs = 1000
   rng = np.random.default_rng(588)
   alpha_true = 0.75
@@ -227,10 +287,10 @@ if __name__ == "__main__":
   strength_of_violation = 0.5 # Scenario 4: Positive implies positive correlation of u and A
   size_of_subsidy = 0.2
 
-  data = simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
-  data = simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng)
+  # data = simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subsidy)
+  data = simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng)
 
-  data.to_csv(r"C:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\datafinal_data_scenario1.csv", index=False)
+  data.to_csv(r"C:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\data\final_data_scenario2.csv", index=False)
 
   print("done")
 
