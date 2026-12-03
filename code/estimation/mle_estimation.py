@@ -74,9 +74,10 @@ def mle_minimization(data):
   ])
 
   H_hat = 1/n_obs * hessian # H-hat
-  cov_matrix = np.linalg.inv(H_hat) / n_obs
+  V = np.linalg.inv(H_hat) # Save original covariance matrix for the delta method
+  cov_matrix = V / n_obs
   se_alpha, se_phi, se_sigma_u = np.sqrt(np.diag(cov_matrix))
 
-  return alpha, phi, sigma_u, se_alpha, se_phi
+  return alpha, phi, sigma_u, se_alpha, se_phi, V[1, 1]
 
 

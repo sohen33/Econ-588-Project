@@ -57,8 +57,9 @@ def gmm_minimization(data, W):
 
     sigma = (m.T @ m) / n_obs - np.outer(m_bar, m_bar) # Var(m_i(Beta_hat))
     sigma_inv = np.linalg.inv(sigma)
-    gmm_cov = np.linalg.inv(G.T @ sigma_inv @ G) / n_obs # Simplified variance formula using W_optimal
+    V = np.linalg.inv(G.T @ sigma_inv @ G) # Save the original covariance matrix for delta method
+    gmm_cov = V / n_obs # Simplified variance formula using W_optimal
 
     se_alpha, se_phi = np.sqrt(np.diag(gmm_cov))
-    return alpha, phi, se_alpha, se_phi
+    return alpha, phi, se_alpha, se_phi, V[1, 1] # We only need var(phi) for delta method
 
