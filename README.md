@@ -26,7 +26,7 @@ $$
 = A_i^{\alpha}-1+s_i-\phi Y_i
 $$
 
-and instruments $Z_i=(1,A_i,s_i)'$, giving three moment conditions for two parameters. The simulation uses two-step GMM: an identity weighting matrix for the first step, followed by the optimal weighting matrix $\sigma^-1$ estimated from the first-step moment covariance.
+and instruments $Z_i=(1,A_i,s_i)'$, giving three moment conditions for two parameters. The simulation uses two-step GMM: an identity weighting matrix for the first step, followed by the optimal weighting matrix $\Sigma^{-1}$ estimated from the first-step moment covariance.
 
 The MLE assumes that the shock is conditionally normal. Under that assumption,
 
