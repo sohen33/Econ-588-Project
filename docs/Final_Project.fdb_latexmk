@@ -1,13 +1,15 @@
 # Fdb version 4
-["bibtex Final_Project"] 1796423905.58618 "Final_Project.aux" "Final_Project.bbl" "Final_Project" 1796424212.20828 0
+["bibtex Final_Project"] 1796424982.81648 "Final_Project.aux" "Final_Project.bbl" "Final_Project" 1796425070.91241 0
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/bibtex/bib/feupphdteses/references.bib" 1366811700 2206 985e03fb36d872d306e76cfacc160693 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/bibtex/bst/economic/aer.bst" 1222085570 26812 2ae6e48450a8c17a93d98067b7084a7a ""
-  "Final_Project.aux" 1796424211 1974 43ebdc3bea995a21121fdf073b942254 "pdflatex"
+  "Final_Project.aux" 1796425070 2570 5ba16467b619976e23724f75c61a025b "pdflatex"
   (generated)
   "Final_Project.bbl"
   "Final_Project.blg"
   (rewritten before read)
-["pdflatex"] 1796424211.02116 "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" "Final_Project.pdf" "Final_Project" 1796424212.20884 0
+["pdflatex"] 1796425069.28442 "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" "Final_Project.pdf" "Final_Project" 1796425070.91314 0
+  "../results/figures/alpha_hist.png" 1796424621 56585 39866691beb05b9e8c2c7fa04f80318c ""
+  "../results/figures/phi_hist.png" 1796424672 50368 2ce4b7fc54cc871dba264b5f83eef754 ""
   "C:/Users/soren/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796423723 163207 8b397a28da8cf491d72adf658ad1aa93 ""
   "C:/Users/soren/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1764647138 13333511 a7d12f40fcf4035e50eaf05658c4848d ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
@@ -107,11 +109,11 @@
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/threeparttable/threeparttable.sty" 1059520917 13506 a4e71a27db1a69b6fabada5beebf0844 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty" 1761901070 15651 9d7c62df82cb29a555c00550babfe364 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
-  "Final_Project.aux" 1796424211 1974 43ebdc3bea995a21121fdf073b942254 "pdflatex"
-  "Final_Project.bbl" 1796423905 152 f0181bacc2eb6bbd10ce003f44bf7a80 "bibtex Final_Project"
-  "Final_Project.out" 1796424211 1178 16eb728d8d97eaf5d648710ea73b63ed "pdflatex"
-  "Final_Project.tex" 1796424210 13720 60ac736e68599c7c478281994b50427d ""
-  "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" 1796424210 13720 60ac736e68599c7c478281994b50427d ""
+  "Final_Project.aux" 1796425070 2570 5ba16467b619976e23724f75c61a025b "pdflatex"
+  "Final_Project.bbl" 1796424983 152 f0181bacc2eb6bbd10ce003f44bf7a80 "bibtex Final_Project"
+  "Final_Project.out" 1796425070 1178 16eb728d8d97eaf5d648710ea73b63ed "pdflatex"
+  "Final_Project.tex" 1796425068 14184 75c324a7703d4d95d2b7375ab0f703cb ""
+  "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" 1796425068 14184 75c324a7703d4d95d2b7375ab0f703cb ""
   (generated)
   "Final_Project.aux"
   "Final_Project.log"
