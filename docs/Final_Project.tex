@@ -2,6 +2,8 @@
 
 \usepackage[left=0.65in,right=0.65in,top=1in,bottom=1in]{geometry}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{graphicx}
@@ -25,6 +27,12 @@ Firm Investment Model
 \maketitle
 
 \section{Introduction}
+
+\section{Data-Generating Process}
+
+\section{Econometric Methods}
+
+\section{Results}
 \begin{table}[htbp]
 \centering
 \caption{Monte Carlo performance for $\beta_1$}
@@ -55,6 +63,7 @@ Scenario & Estimator
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+
 
 \begin{table}[htbp]
 \centering
@@ -121,96 +130,543 @@ Scenario & Estimator
 }
 \end{table}
 
-\section{Data-Generating Process}
-
-\section{Econometric Methods}
-
-\section{Results}
-
-\begin{table}[htbp]
-\centering
-\caption{Monte Carlo performance for $\alpha$ and $\phi$}
-\label{tab:parameter_results}
-\begin{threeparttable}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}l*{8}{r}}
-\toprule
-& & \multicolumn{4}{c}{$\alpha$}
-& \multicolumn{4}{c}{$\phi$} \\
-\cmidrule(lr){3-6} \cmidrule(lr){7-10}
-Scenario & Estimator
-& Bias & \shortstack{Standard\\deviation}
-& \shortstack{Median abs.\\dev.}
-& \shortstack{Median abs.\\error}
-& Bias & \shortstack{Standard\\deviation}
-& \shortstack{Median abs.\\dev.}
-& \shortstack{Median abs.\\error} \\
-\midrule
-\multirow{2}{2.8cm}{\raggedright Baseline} & GMM
-& 0.0006 & 0.0265 & 0.0171 & 0.0171
-& 0.0018 & 0.0521 & 0.0340 & 0.0337 \\
-  & MLE
-& 0.0013 & 0.0256 & 0.0171 & 0.0174
-& 0.0033 & 0.0503 & 0.0342 & 0.0339 \\
-\addlinespace
-\multirow{2}{2.8cm}{\raggedright Financing constraint} & GMM
-& -0.0524 & 0.0203 & 0.0145 & 0.0520
-& -0.0135 & 0.0365 & 0.0254 & 0.0264 \\
-  & MLE
-& -0.0576 & 0.0198 & 0.0139 & 0.0570
-& -0.0199 & 0.0355 & 0.0252 & 0.0274 \\
-\addlinespace
-\multirow{2}{2.8cm}{\raggedright Incorrect shock distribution} & GMM
-& -0.0012 & 0.0275 & 0.0188 & 0.0192
-& -0.0016 & 0.0551 & 0.0366 & 0.0380 \\
-  & MLE
-& -0.0005 & 0.0269 & 0.0180 & 0.0183
-& -0.0002 & 0.0537 & 0.0356 & 0.0366 \\
-\addlinespace
-\multirow{2}{2.8cm}{\raggedright Conditional mean violation} & GMM
-& -0.6301 & 0.0107 & 0.0072 & 0.6299
-& -0.9358 & 0.0172 & 0.0118 & 0.9354 \\
-  & MLE
-& -0.5566 & 0.0117 & 0.0058 & 0.5579
-& -0.7902 & 0.0165 & 0.0097 & 0.7917 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \textit{Notes:} \textbf{Baseline}: Normally distributed mean-zero shocks and no financing constraint.
-\textbf{Financing constraint}: A firm-specific financing cap limits investment, misspecifying estimators that assume unconstrained choices.
-\textbf{Incorrect shock distribution}: Shocks follow a variance-matched Student's \(t\) distribution, while MLE assumes normality.
-\textbf{Conditional mean violation}: The shock depends on productivity \(A\), so its conditional mean is not zero.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Randomized subsidy experiment: Monte Carlo performance for the subsidy-effect estimate $\beta_1$}
-\label{tab:beta1_results}
-\begin{threeparttable}
-\begin{tabular}{lrrrr}
-\toprule
-Estimator & Bias & \shortstack{Standard\\deviation}
-& \shortstack{Median abs.\\dev.}
-& \shortstack{Median abs.\\error} \\
-\midrule
-MLE & 0.0002 & 0.0034 & 0.0023 & 0.0023 \\
-GMM & 0.0003 & 0.0034 & 0.0023 & 0.0023 \\
-OLS & 0.0004 & 0.0107 & 0.0072 & 0.0072 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \textit{Notes:} \textbf{Randomized subsidy experiment:} Firms are randomly assigned a subsidy,
-allowing comparison of the OLS reduced-form treatment effect with the effects implied by MLE and GMM.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
 
 \section{Conclusion}
+
+\section{Appendix}
+\subsection{Proof of Consistency of MLE Under Error Distribution Misspecification}
+
+Let
+\[
+u_i(\theta)=A_i^\alpha-1+s_i-\phi Y_i,
+\]
+and assume
+\[
+E[u_i(\theta_0)\mid A_i,s_i]=0,
+\qquad
+\operatorname{Var}(u_i(\theta_0)\mid A_i,s_i)
+=E[u_i(\theta_0)^2\mid A_i,s_i]
+=\sigma_0^2<\infty.
+\]
+
+Now, notice that the score vector of our model is
+\[
+\frac{\partial \ell_i(\theta)}{\partial\theta}
+=
+\begin{bmatrix}
+-\dfrac{1}{\sigma^2}u_i A_i^\alpha\ln(A_i)\\[8pt]
+\dfrac{1}{\phi}+\dfrac{1}{\sigma^2}u_iY_i\\[8pt]
+-\dfrac{1}{\sigma}+\dfrac{1}{\sigma^3}u_i^2
+\end{bmatrix},
+\]
+where
+\[
+\ell_i(\theta)
+=
+\ln(\phi)-\ln(\sigma)-\frac{1}{2}\ln(2\pi)
+-\frac{1}{2\sigma^2}
+\left(A_i^\alpha-1+s_i-\phi Y_i\right)^2.
+\]
+
+MLE gives us
+\[
+\hat{\theta}_{\mathrm{MLE}}
+=
+\arg\max_{\theta\in\Theta}
+\frac{1}{n}\sum_{i=1}^n\ell_i(\theta),
+\]
+where an interior solution $\hat{\theta}_{\mathrm{MLE}}$
+satisfies
+\[
+\frac{1}{n}\sum_{i=1}^n
+\frac{\partial\ell_i(\hat{\theta}_{\mathrm{MLE}})}
+{\partial\theta}
+=\mathbf{0}.
+\]
+
+Notice that the score vector
+$\frac{\partial\ell_i(\theta)}{\partial\theta}$
+can be treated as a moment function. Thus, we will show
+that
+\[
+E\left[
+\frac{\partial\ell_i(\theta_0)}{\partial\theta}
+\right]
+=
+\begin{bmatrix}
+E\left[-\dfrac{1}{\sigma_0^2}
+u_iA_i^{\alpha_0}\ln(A_i)\right]\\[8pt]
+E\left[\dfrac{1}{\phi_0}
++\dfrac{1}{\sigma_0^2}u_iY_i\right]\\[8pt]
+E\left[-\dfrac{1}{\sigma_0}
++\dfrac{1}{\sigma_0^3}u_i^2\right]
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\
+0\\
+0
+\end{bmatrix},
+\]
+where $\theta_0=(\alpha_0,\phi_0,\sigma_0)'$ is the true
+parameter vector and $u_i=u_i(\theta_0)$.
+
+This will show that $\theta_0$ solves the moment
+conditions. Then, we will show that the Jacobian of
+the moment conditions,
+\[
+G(\theta_0)
+=
+\left.
+\frac{\partial}{\partial\theta'}
+E\left[
+\frac{\partial\ell_i(\theta)}{\partial\theta}
+\right]
+\right|_{\theta=\theta_0},
+\]
+which is a $3\times 3$ matrix (three moments and three
+parameters), has full column rank. This will show that
+$\theta_0$ uniquely solves the moment conditions in a neighborhood
+of $\theta_0$.
+
+\begin{proof}
+
+\textbf{1. Moment Validity}
+
+We first show that
+\[
+E\left[
+\frac{\partial\ell_i(\theta_0)}{\partial\theta}
+\right]
+=\mathbf{0}.
+\]
+
+\paragraph{Moment condition for $\alpha$:}
+
+By the law of iterated expectations,
+\begin{align*}
+E\left[
+-\frac{1}{\sigma_0^2}
+u_iA_i^{\alpha_0}\ln(A_i)
+\right]
+&=
+E\left[
+E\left[
+-\frac{1}{\sigma_0^2}
+u_iA_i^{\alpha_0}\ln(A_i)
+\mid A_i,s_i
+\right]
+\right]\\
+&=
+E\left[
+-\frac{1}{\sigma_0^2}
+A_i^{\alpha_0}\ln(A_i)
+E[u_i\mid A_i,s_i]
+\right]\\
+&=0.
+\end{align*}
+
+\paragraph{Moment condition for $\phi$:}
+
+\begin{align*}
+E\left[
+\frac{1}{\phi_0}
++\frac{1}{\sigma_0^2}u_iY_i
+\right]
+&=
+\frac{1}{\phi_0}
++\frac{1}{\sigma_0^2}
+E\left[
+u_i\left(
+\frac{A_i^{\alpha_0}-1+s_i-u_i}{\phi_0}
+\right)
+\right]\\
+&=
+\frac{1}{\phi_0}
++\frac{1}{\sigma_0^2\phi_0}
+E\left[
+u_iA_i^{\alpha_0}-u_i+u_is_i-u_i^2
+\right].
+\end{align*}
+
+By the law of iterated expectations,
+\begin{align*}
+&=
+\frac{1}{\phi_0}
++\frac{1}{\sigma_0^2\phi_0}
+\Big(
+E[A_i^{\alpha_0}E[u_i\mid A_i,s_i]]
+-E[u_i]\\
+&\hspace{3cm}
++E[s_iE[u_i\mid A_i,s_i]]
+-E[u_i^2]
+\Big)\\
+&=
+\frac{1}{\phi_0}
+-\frac{1}{\sigma_0^2\phi_0}E[u_i^2]\\
+&=
+\frac{1}{\phi_0}
+-\frac{\sigma_0^2}{\sigma_0^2\phi_0}\\
+&=0.
+\end{align*}
+
+\paragraph{Moment condition for $\sigma$:}
+
+\begin{align*}
+E\left[
+-\frac{1}{\sigma_0}
++\frac{1}{\sigma_0^3}u_i^2
+\right]
+&=
+-\frac{1}{\sigma_0}
++\frac{1}{\sigma_0^3}E[u_i^2]\\
+&=
+-\frac{1}{\sigma_0}
++\frac{\sigma_0^2}{\sigma_0^3}\\
+&=0.
+\end{align*}
+
+\textbf{2. Rank Condition}
+
+Notice that
+\[
+\frac{\partial u_i(\theta)}{\partial\alpha}
+=A_i^\alpha\ln(A_i),
+\qquad
+\frac{\partial u_i(\theta)}{\partial\phi}
+=-Y_i,
+\qquad
+\frac{\partial u_i(\theta)}{\partial\sigma}
+=0.
+\]
+
+Now, for ease of calculation, let
+\[
+D_i
+:=
+\frac{\partial u_i(\theta)}{\partial\alpha}
+=A_i^\alpha\ln(A_i),
+\]
+and
+\[
+B_i
+:=
+\frac{\partial D_i}{\partial\alpha}
+=A_i^\alpha[\ln(A_i)]^2.
+\]
+
+The Jacobian of the moment conditions is
+\begin{align*}
+G(\theta)
+&=
+\frac{\partial}{\partial\theta'}
+E\left[
+\frac{\partial\ell_i(\theta)}{\partial\theta}
+\right]\\
+&=
+E\left[
+\frac{\partial^2\ell_i(\theta)}
+{\partial\theta\partial\theta'}
+\right]\\
+&=
+E\left[
+\begin{pmatrix}
+-\dfrac{D_i^2+u_i(\theta)B_i}{\sigma^2}
+&
+\dfrac{Y_iD_i}{\sigma^2}
+&
+\dfrac{2u_i(\theta)D_i}{\sigma^3}
+\\[12pt]
+\dfrac{Y_iD_i}{\sigma^2}
+&
+-\dfrac{1}{\phi^2}-\dfrac{Y_i^2}{\sigma^2}
+&
+-\dfrac{2u_i(\theta)Y_i}{\sigma^3}
+\\[12pt]
+\dfrac{2u_i(\theta)D_i}{\sigma^3}
+&
+-\dfrac{2u_i(\theta)Y_i}{\sigma^3}
+&
+\dfrac{1}{\sigma^2}
+-\dfrac{3u_i(\theta)^2}{\sigma^4}
+\end{pmatrix}
+\right].
+\end{align*}
+
+Evaluating at $\theta_0$ gives
+\[
+G(\theta_0)
+=
+E\left[
+\begin{pmatrix}
+-\dfrac{D_i^2+u_iB_i}{\sigma_0^2}
+&
+\dfrac{Y_iD_i}{\sigma_0^2}
+&
+\dfrac{2u_iD_i}{\sigma_0^3}
+\\[12pt]
+\dfrac{Y_iD_i}{\sigma_0^2}
+&
+-\dfrac{1}{\phi_0^2}-\dfrac{Y_i^2}{\sigma_0^2}
+&
+-\dfrac{2u_iY_i}{\sigma_0^3}
+\\[12pt]
+\dfrac{2u_iD_i}{\sigma_0^3}
+&
+-\dfrac{2u_iY_i}{\sigma_0^3}
+&
+\dfrac{1}{\sigma_0^2}
+-\dfrac{3u_i^2}{\sigma_0^4}
+\end{pmatrix}
+\right],
+\]
+where
+\[
+D_i=A_i^{\alpha_0}\ln(A_i),
+\qquad
+B_i=A_i^{\alpha_0}[\ln(A_i)]^2.
+\]
+
+Simplifying, we obtain
+\[
+G(\theta_0)
+=
+\begin{pmatrix}
+-\dfrac{E[D_i^2]}{\sigma_0^2}
+&
+\dfrac{E[Y_iD_i]}{\sigma_0^2}
+&
+0
+\\[12pt]
+\dfrac{E[Y_iD_i]}{\sigma_0^2}
+&
+-\dfrac{1}{\phi_0^2}
+-\dfrac{E[Y_i^2]}{\sigma_0^2}
+&
+\dfrac{2}{\phi_0\sigma_0}
+\\[12pt]
+0
+&
+\dfrac{2}{\phi_0\sigma_0}
+&
+-\dfrac{2}{\sigma_0^2}
+\end{pmatrix}.
+\]
+
+Taking the determinant yields
+\[
+\det G(\theta_0)
+=
+-\frac{2}{\sigma_0^6}
+\left[
+E[D_i^2]
+\left(
+E[Y_i^2]-\frac{\sigma_0^2}{\phi_0^2}
+\right)
+-\big(E[Y_iD_i]\big)^2
+\right].
+\]
+
+Notice that since
+\[
+Y_i
+=
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+-\frac{u_i}{\phi_0},
+\]
+we have
+\begin{align*}
+E[Y_i^2]
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+-\frac{u_i}{\phi_0}
+\right)^2
+\right]\\
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)^2
+-\frac{2u_i}{\phi_0}
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)
++\frac{u_i^2}{\phi_0^2}
+\right].
+\end{align*}
+
+By the law of iterated expectations,
+\begin{align*}
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)^2
+\right]
++\frac{E[u_i^2]}{\phi_0^2}\\
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)^2
+\right]
++\frac{\sigma_0^2}{\phi_0^2}.
+\end{align*}
+
+Additionally, by the law of iterated expectations,
+\begin{align*}
+E[Y_iD_i]
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+-\frac{u_i}{\phi_0}
+\right)
+A_i^{\alpha_0}\ln(A_i)
+\right]\\
+&=
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)
+A_i^{\alpha_0}\ln(A_i)
+\right].
+\end{align*}
+
+Then, let $(\Omega,\mathcal{F},P)$ be a probability
+space and notice that
+\[
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0},
+\quad
+A_i^{\alpha_0}\ln(A_i)
+\in L^2(\Omega,\mathcal{F},P),
+\]
+where
+\[
+L^2(\Omega,\mathcal{F},P)
+=
+\left\{
+X:\Omega\to\mathbb{R}
+\;\middle|\;
+X\text{ is measurable},
+\int_\Omega |X(\omega)|^2\,dP(\omega)<\infty
+\right\}.
+\]
+
+Notice that
+\[
+E[X^2]
+=
+\int_\Omega |X(\omega)|^2\,dP(\omega).
+\]
+
+For $X,Y\in L^2$, define the inner product
+\[
+\langle X,Y\rangle_{L^2}
+:=
+\int_\Omega X(\omega)Y(\omega)\,dP(\omega)
+=
+E[XY].
+\]
+
+Thus, $L^2$ is a vector space of random variables
+with finite variance.
+
+Then, by the Cauchy--Schwarz inequality and the
+linear independence of
+\[
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\quad\text{and}\quad
+A_i^{\alpha_0}\ln(A_i)
+\]
+in $L^2$, we have
+\[
+\left|
+\left\langle
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0},
+A_i^{\alpha_0}\ln(A_i)
+\right\rangle_{L^2}
+\right|
+<
+\left\|
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right\|_{L^2}
+\left\|
+A_i^{\alpha_0}\ln(A_i)
+\right\|_{L^2},
+\]
+where $\|\cdot\|_{L^2}$ is the naturally induced norm.
+
+This implies that
+\[
+\left(
+E\left[
+A_i^{\alpha_0}\ln(A_i)
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)
+\right]
+\right)^2
+<
+E[A_i^{\alpha_0}\ln(A_i)^2]
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)^2
+\right].
+\]
+
+Therefore,
+\begin{align*}
+\det G(\theta_0)
+&=
+-\frac{2}{\sigma_0^6}
+\left[
+E[A_i^{\alpha_0}\ln(A_i)^2]
+\left(
+E[Y_i^2]-\frac{\sigma_0^2}{\phi_0^2}
+\right)
+-\big(E[Y_iA_i^{\alpha_0}\ln(A_i)]\big)^2
+\right]\\
+&=
+-\frac{2}{\sigma_0^6}
+\left[
+E[A_i^{\alpha_0}\ln(A_i)^2]
+E\left[
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)^2
+\right]
+\right.\\
+&\hspace{2cm}
+\left.
+-\left(
+E\left[
+A_i^{\alpha_0}\ln(A_i)
+\left(
+\frac{A_i^{\alpha_0}-1+s_i}{\phi_0}
+\right)
+\right]
+\right)^2
+\right]\\
+&\neq 0.
+\end{align*}
+
+Thus, our Jacobian matrix $G(\theta)$ has full rank
+at $\theta_0$ and in a neighborhood of $\theta_0$,
+by continuity. By the inverse function theorem,
+$\theta_0$ locally uniquely solves the moment
+conditions.
+
+Thus, we have shown that $\theta_0$ locally uniquely
+solves the moment conditions, showing that MLE in
+our model is robust against misspecification of the
+error distribution, under the assumptions of zero
+conditional mean and homoskedasticity.
+
+\end{proof}
 
 \section{References}
 
