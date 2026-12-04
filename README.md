@@ -12,32 +12,32 @@ How do GMM and MLE compare when their maintained assumptions hold and when selec
 
 The simulated outcome is investment relative to capital:
 
-$
+$$
 Y_i = \frac{I_i}{K_i}
 = \frac{A_i^{\alpha}-1+s_i-u_i}{\phi},
-$
+$$
 
 where $A_i$ is productivity, $s_i$ is an investment subsidy, and $u_i$ is an unobserved investment-cost shock. The parameters of interest are $\alpha$ and $\phi$.
 
 The GMM estimator uses the residual-like structural expression
 
-$
+$$
 \varepsilon_i(\alpha,\phi)
 = A_i^{\alpha}-1+s_i-\phi Y_i
-$
+$$
 
 and instruments $Z_i=(1,A_i,s_i)'$, giving three moment conditions for two parameters. The simulation uses two-step GMM: an identity weighting matrix for the first step, followed by a weighting matrix estimated from the first-step moment covariance.
 
 The MLE assumes that the shock is conditionally normal. Under that assumption,
 
-$
+$$
 Y_i\mid A_i,s_i
 \sim
 \mathcal{N}\!\left(
 \frac{A_i^{\alpha}-1+s_i}{\phi},
 \frac{\sigma_u^2}{\phi^2}
 \right).
-$
+$$
 
 ## Data-generating scenarios
 
