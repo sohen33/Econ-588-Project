@@ -12,40 +12,40 @@ How do GMM and MLE compare when their maintained assumptions hold and when selec
 
 The simulated outcome is investment relative to capital:
 
-\[
+$
 Y_i = \frac{I_i}{K_i}
 = \frac{A_i^{\alpha}-1+s_i-u_i}{\phi},
-\]
+$
 
-where \(A_i\) is productivity, \(s_i\) is an investment subsidy, and \(u_i\) is an unobserved investment-cost shock. The parameters of interest are \(\alpha\) and \(\phi\).
+where $A_i$ is productivity, $s_i$ is an investment subsidy, and $u_i$ is an unobserved investment-cost shock. The parameters of interest are $\alpha$ and $\phi$.
 
 The GMM estimator uses the residual-like structural expression
 
-\[
+$
 \varepsilon_i(\alpha,\phi)
 = A_i^{\alpha}-1+s_i-\phi Y_i
-\]
+$
 
-and instruments \(Z_i=(1,A_i,s_i)'\), giving three moment conditions for two parameters. The simulation uses two-step GMM: an identity weighting matrix for the first step, followed by a weighting matrix estimated from the first-step moment covariance.
+and instruments $Z_i=(1,A_i,s_i)'$, giving three moment conditions for two parameters. The simulation uses two-step GMM: an identity weighting matrix for the first step, followed by a weighting matrix estimated from the first-step moment covariance.
 
 The MLE assumes that the shock is conditionally normal. Under that assumption,
 
-\[
+$
 Y_i\mid A_i,s_i
 \sim
 \mathcal{N}\!\left(
 \frac{A_i^{\alpha}-1+s_i}{\phi},
 \frac{\sigma_u^2}{\phi^2}
 \right).
-\]
+$
 
 ## Data-generating scenarios
 
 1. **Baseline:** normally distributed, mean-zero shocks; no financing cap.
 2. **Financing constraint:** a firm-specific financing cap limits investment relative to the unconstrained model. This tests the estimators when the fitted structural equation omits the cap.
-3. **Incorrect shock distribution:** shocks follow a variance-standardized Student \(t\) distribution with five degrees of freedom. The shock remains mean-zero and independent of the generated covariates, while the normality assumption used by MLE is violated.
+3. **Incorrect shock distribution:** shocks follow a variance-standardized Student $t$ distribution with five degrees of freedom. The shock remains mean-zero and independent of the generated covariates, while the normality assumption used by MLE is violated.
 4. **Conditional-mean violation:** the shock includes a component that depends on productivity. Its unconditional mean is zero, but its conditional mean given productivity (and thus the instruments) is not zero.
-5. **Randomized subsidy:** subsidy assignment is randomized. The project compares the OLS treatment-effect estimate with the effects implied by MLE and GMM, \(\text{subsidy size}/\widehat{\phi}\). The population effect is \(\text{subsidy size}/\phi_{true}\).
+5. **Randomized subsidy:** subsidy assignment is randomized. The project compares the OLS treatment-effect estimate with the effects implied by MLE and GMM, $\text{subsidy size}/\widehat{\phi}$. The population effect is $\text{subsidy size}/\phi_{true}$.
 
 ## Repository layout
 
