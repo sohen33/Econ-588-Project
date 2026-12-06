@@ -257,11 +257,11 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
 
     # Sample analogs of E[XiXi'] and E[XiXi' e^2]
     Q = (X.T @ X) / n_obs
-    Omega = (X.T @ np.diag(e**2) @ X) / n_obs
 
     # Asymptotic variance of sqrt(n)(beta_hat - beta)
-    Q_inv = np.linalg.inv(Q)
-    V = Q_inv @ Omega @ Q_inv
+    Q_inv = np.linalg.inv(Q) 
+    sigma2_hat = (e @ e) / (n_obs - 2)
+    V = sigma2_hat * Q_inv  # estimated asymptotic variance of sqrt(n)(beta_hat - beta)
 
     # Standard errors
     se = np.sqrt(np.diag(V) / n_obs)

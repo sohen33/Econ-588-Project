@@ -86,6 +86,7 @@ def generate_3(n, alpha_true, phi_true, sigma_u, rng):
     K = rng.uniform(1.0, 10.0, size=n)
 
     df_t = 5  # degrees of freedom
+    
     # Scale to preserve the shock variance and isolate the distribution change.
     u = (sigma_u * rng.standard_t(df_t, size=n) / np.sqrt(df_t / (df_t - 2)))
 

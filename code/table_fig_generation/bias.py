@@ -5,6 +5,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
+OUTPUT_DIR = PROJECT_ROOT / "results" / "tables"
 
 SCENARIOS = [
     (1, "Baseline", "final_data_scenario1.csv"),
@@ -142,8 +143,8 @@ def write_latex_table(data, output_path, grouped_parameters):
 
 alpha_phi_table = make_alpha_phi_table()
 beta1_table = make_beta1_table()
-alpha_phi_table.to_csv(DATA_DIR / "summary_table.csv", index=False)
-beta1_table.to_csv(DATA_DIR / "beta1_table.csv", index=False)
+alpha_phi_table.to_csv(OUTPUT_DIR / "summary_table.csv", index=False)
+beta1_table.to_csv(OUTPUT_DIR/ "beta1_table.csv", index=False)
 
-write_latex_table(alpha_phi_table, DATA_DIR / "alpha_phi_table.tex", grouped_parameters=True)
-write_latex_table(beta1_table, DATA_DIR / "beta1_table.tex", grouped_parameters=False)
+write_latex_table(alpha_phi_table, OUTPUT_DIR / "alpha_phi_table.tex", grouped_parameters=True)
+write_latex_table(beta1_table, OUTPUT_DIR / "beta1_table.tex", grouped_parameters=False)
