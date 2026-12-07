@@ -1,6 +1,6 @@
-PWD c:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\presentation
+PWD C:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\presentation
 INPUT C:\Users\soren\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT c:\Users\soren\HW\Fall 2026\Econ 588\Project\Econ-588-Project\presentation\presentation.tex
+INPUT presentation.tex
 OUTPUT presentation.log
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\tex\latex\beamer\beamer.cls
 INPUT C:\Users\soren\AppData\Local\Programs\MiKTeX\tex\latex\beamer\beamer.cls

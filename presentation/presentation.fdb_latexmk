@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796625394.90446 "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/presentation/presentation.tex" "presentation.pdf" "presentation" 1796625396.53292 0
+["pdflatex"] 1796686827.55431 "presentation.tex" "presentation.pdf" "presentation" 1796686831.43006 0
   "../results/figures/alpha_hist.png" 1796424621 56585 39866691beb05b9e8c2c7fa04f80318c ""
   "../results/figures/phi_hist.png" 1796424672 50368 2ce4b7fc54cc871dba264b5f83eef754 ""
   "C:/Users/soren/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796623497 237642 48b5b6b511d04074a90439d4e29f0877 ""
@@ -269,11 +269,10 @@
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/presentation/presentation.tex" 1796625371 13158 1b26b4267e9497e5bc3bd96fc8832545 ""
-  "presentation.aux" 1796625396 2023 36e72ba8741b1667c1fc8895db7e7825 "pdflatex"
-  "presentation.nav" 1796625396 1295 ef040a83926d85743749b42a2275f515 "pdflatex"
-  "presentation.out" 1796625395 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "presentation.tex" 1796625371 13158 1b26b4267e9497e5bc3bd96fc8832545 ""
+  "presentation.aux" 1796686830 2023 36e72ba8741b1667c1fc8895db7e7825 "pdflatex"
+  "presentation.nav" 1796686830 1295 ef040a83926d85743749b42a2275f515 "pdflatex"
+  "presentation.out" 1796686829 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "presentation.tex" 1796662250 13169 2c9d9b007b729e64cc2ba03e3bf06dd2 ""
   (generated)
   "presentation.aux"
   "presentation.log"
