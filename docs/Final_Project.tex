@@ -12,6 +12,17 @@
 \usepackage{setspace}
 \usepackage{natbib}
 \usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,graphicx,natbib,setspace}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\R}{\mathbb{R}}
+
+\onehalfspacing
 \graphicspath{{../results/figures/}{results/figures/}}
 
 \onehalfspacing
@@ -29,41 +40,244 @@ Firm Investment Model
 
 \section{Introduction}
 
-\section{Data-Generating Process}
+``All models are wrong, but some are useful'' \citep{Box1979}. Since its inception, economics has used models to better understand the world and make predictions about what will happen under certain conditions. In practice, structural estimation is one way to predict counterfactual outcomes that have never been observed in historical data. Because models are approximations of reality, functional-form misspecification is inevitable. It is useful to know how to interpret predictions generated from structural estimation while recognizing that simplifying assumptions may introduce misspecification.
 
-\section{Econometric Methods}
+In practice, many researchers define a true outcome $Y_i$ that depends causally on endogenous variables $D_i$ (e.g., prices) and included control variables $X_i$ (e.g., product characteristics). \citet{BerryLevinsohnPakes1995} provide an example of this kind of structural model. There are also instruments $Z_i$ that affect $D_i$ but do not directly affect $Y_i$. In GMM, the instruments are often functions of the controls and instruments, such as $f(X_i,Z_i)$. Researchers estimate the structural parameters by setting the population moments between structural residuals $R(Y_i,D_i,X_i;\theta)$ and these functions equal to zero.
 
-\section{Results}
-\begin{table}[htbp]
-\centering
-\caption{Monte Carlo performance for $\beta_1$}
-\label{tab:mc_beta1}
-\begin{threeparttable}
-\scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}l*{6}{r}}
-\toprule
-Scenario & Estimator
-& Bias & \shortstack{Standard\\deviation}
-& \shortstack{Median abs.\\dev.}
-& \shortstack{Median abs.\\error}
-& \shortstack{Avg.\\theoretical SE}
-& Coverage \\
-\midrule
-\multirow{3}{2.8cm}{\raggedright Randomized subsidy} & MLE
-& 0.0002 & 0.0034 & 0.0023 & 0.0023 & 0.0034 & 0.9630 \\
-  & GMM
-& 0.0003 & 0.0034 & 0.0023 & 0.0023 & 0.0035 & 0.9590 \\
-  & OLS
-& 0.0004 & 0.0107 & 0.0072 & 0.0072 & 0.0110 & 0.9540 \\
-\bottomrule
-\end{tabular}
-\begin{tablenotes}[flushleft]
-\footnotesize
-\item \textit{Notes:} Firms are randomly assigned a subsidy, allowing comparison of the MLE and GMM estimates with OLS.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+In ``Structural Estimation under Misspecification: Theory and Implications for Practice,'' \citet{AndrewsEtAl2025} study how structural estimates behave when a model is misspecified. They then introduce a method in order to preserve validity of structural estimates under certain types of misspecification. \citet{AndrewsGentzkowShapiro2017} introduce a local measure of the relationship between parameter estimates and the moments of the data on which they depend. This measure can help predict how violations of identifying assumptions affect estimates by showing how each parameter estimate responds to changes in each moment.
+
+Both papers discuss GMM structural estimation. I expand on their research comparing the performance of GMM and MLE under different types of model misspecification and violations of identifying assumptions. The firm investment model is motivated by \citet{Hayashi1982} and \citet{Whited1992}. A firm's objective is
+\begin{equation}
+ \max_{I_i}\;\Pi_i(I_i)
+ = A_i^\alpha I_i-(1-s_i)I_i-\frac{\phi}{2}\frac{I_i^2}{K_i}-u_iI_i,
+ \qquad (1-s_i)I_i\leq B_i\text{ when constrained},
+ \label{eq:firm-objective}
+\end{equation}
+where $A_i^\alpha I_i$ is the value created by acquiring productive capital, $(1-s_i)I_i$ is the effective purchase cost after the subsidy, $\frac{\phi}{2}I_i^2/K_i$ is the adjustment cost, and $u_iI_i$ is the unobserved marginal investment cost. The first-order condition for an unconstrained choice is
+\begin{equation}
+ A_i^\alpha-(1-s_i)-\phi\frac{I_i}{K_i}-u_i=0.
+\end{equation}
+Writing $Y_i=I_i/K_i$ and rearranging gives the outcome of interest:
+\begin{equation}
+ Y_i=\frac{A_i^\alpha-1+s_i-u_i}{\phi}.
+ \label{eq:model}
+\end{equation}
+I estimate $\alpha$ and $\phi$ with GMM and MLE. MLE also estimates $\sigma_u$, the standard deviation of $u_i$. I explore the properties of both estimators under five hypothetical scenarios described in Section~\ref{sec:dgp}.
+
+\section{Data Generation}\label{sec:dgp}
+
+In all scenarios, I hold constant the assumptions imposed by MLE and GMM, as well as the model they use for estimation. Unless otherwise specified, the variables are generated as
+\[
+A_i \sim \operatorname{Uniform}(0.8, 2), \qquad
+s_i \sim \operatorname{Uniform}(0, 0.2), \qquad
+K_i \sim \operatorname{Uniform}(1.0, 10.0).
+\]
+
+\begin{enumerate}
+\item \textbf{Baseline.} In this scenario, the model is correctly specified and the assumptions used for GMM and MLE are satisfied. Equation~\eqref{eq:model} holds without a financing cap. Let $\theta_0=(\alpha_0,\phi_0)$ be the true structural parameters. The population moment condition is $\E[Z_iu_i]=0$, with $Z_i=(1,A_i,s_i)'$. Conditional on $A_i,s_i,K_i$, $u_i$ is normal with mean zero and variance $\sigma_u^2$. Equivalently,
+\begin{equation}
+ Y_i\mid A_i,s_i,K_i\sim N\!\left(\frac{A_i^{\alpha_0}-1+s_i}{\phi_0},\frac{\sigma_u^2}{\phi_0^2}\right).
+\end{equation}
+
+\item \textbf{Model misspecification.} In this scenario, the model used by GMM and MLE differs from the true underlying model. The true model has a financing constraint equal to a proportion of capital for each firm. This constraint binds for about 10\% of firms, creating an upper-capped outcome while the estimating model remains uncapped. To generate the data, I first calculate the unconstrained outcome and then impose the cap specified in Equation~\eqref{eq:firm-objective} . Let $b_i\sim U(0.2,1)$ and $B_i=b_iK_i$. Then
+\begin{align}
+ Y_{i,\mathrm{unc}}&=\frac{A_i^{\alpha_0}-1+s_i-u_i}{\phi_0},\\
+ Y_{i,\mathrm{cap}}&=\frac{B_i}{(1-s_i)K_i}=\frac{b_i}{1-s_i},\\
+ Y_i&=\min\{Y_{i,\mathrm{unc}},Y_{i,\mathrm{cap}}\}.
+ \label{eq:cap}
+\end{align}
+In my simulation, 10.5\% of firms meet the constraint.
+
+\item \textbf{Incorrect shock distribution.} In this scenario, the distribution of $u_i$ assumed by MLE differs from the distribution used to generate $u_i$. MLE assumes a normal shock with mean zero and variance $\sigma_u^2$. The true shock follows a variance-standardized Student-$t$ distribution with five degrees of freedom:
+\begin{equation}
+ u_i=\sigma_u\frac{t_{5,i}}{\sqrt{5/3}}.
+\end{equation}
+The mean and variance are kept the same to isolate the effect of changing the distribution.
+
+\item \textbf{Zero conditional-mean violation.} In this scenario, $\E[u_i\mid A_i,s_i]\ne0$, violating the identifying assumptions of GMM and MLE. I generate the shock as
+\begin{equation}
+ u_i=\gamma(A_i-1.4)+\epsilon_i,
+ \qquad \epsilon_i\sim N(0,\sigma_u^2),
+ \label{eq:bad-u}
+\end{equation}
+where $\epsilon_i$ is independent of the covariates. This construction keeps $\E[u_i]=0$, but makes the conditional mean depend on $A_i$. In the simulation, $\gamma=0.5$.
+
+\item \textbf{Random subsidy experiment.} In this scenario, I simulate a randomized controlled trial in which firms receive a subsidy with probability $0.5$. Let $T_i\sim\operatorname{Bernoulli}(0.5)$ and $s_i=\eta T_i$, where $\eta=0.2$ in the simulation. Other variables are generated as in the baseline scenario. From equation~\eqref{eq:model},
+\begin{equation}
+ \frac{\partial Y_i}{\partial s_i}=\frac{1}{\phi},
+ \qquad Y_i(1)-Y_i(0)=\frac{\eta}{\phi}.
+ \label{eq:treatment-effect}
+\end{equation}
+I estimate the reduced-form treatment effect with OLS and compare it with the estimates obtained by mapping the GMM and MLE estimates through $\widehat\beta_1=\eta/\widehat\phi$.
+\end{enumerate}
+
+\section{Econometric Methods}\label{sec:methods}
+
+This experiment focuses on GMM and MLE and their performance when identifying assumptions are violated. Both are extremum estimators, but MLE generally relies on stronger assumptions for its likelihood-based interpretation. I first discuss the assumptions GMM requires for consistency and asymptotic normality and then MLE.
+
+\subsection{GMM}
+
+GMM identification requires the population moment vector to equal zero at the true parameter values and, for global identification, not to equal zero at any other admissible parameter values. Define
+\begin{equation}
+ r_i(\alpha,\phi)=A_i^\alpha-1+s_i-\phi Y_i,
+ \qquad m_i(\alpha,\phi)=Z_i r_i(\alpha,\phi),
+ \qquad Z_i=(1,A_i,s_i)'.
+ \label{eq:moment}
+\end{equation}
+At $\theta_0=(\alpha_0,\phi_0)$, $r_i(\theta_0)=u_i$, so the moment condition is
+\begin{equation}
+ \E[m_i(\theta_0)]=\E[Z_iu_i]=0.
+ \label{eq:population-moment}
+\end{equation}
+A standard local identification condition is that the Jacobian of the population moments with respect to $(\alpha,\phi)$ has full column rank. In this model,
+\begin{equation}
+ G=\left.\frac{\partial\E[m_i(\theta)]}{\partial\theta'}\right|_{\theta_0}
+ =\E\!\left[Z_i\begin{pmatrix}A_i^{\alpha_0}\ln A_i&-Y_i\end{pmatrix}\right],
+ \qquad G\in\R^{3\times2}.
+ \label{eq:G}
+\end{equation}
+Thus, the two columns $\E[Z_iA_i^{\alpha_0}\ln A_i]$ and $-\E[Z_iY_i]$ must be linearly independent. Having at least as many moments as parameters is necessary for full column rank, but it is not sufficient by itself. Here, the instruments provide three moments for two parameters, so GMM is overidentified. I assume the rank condition holds; it could be checked numerically at the true parameter values.
+
+The sample mean moment vector is $\bar m_n(\theta)=n^{-1}\sum_{i=1}^n m_i(\theta)$. The GMM estimator is
+\begin{equation}
+ \widehat\theta_{\mathrm{GMM}}(W)
+ =\arg\min_{\alpha,\phi>0}\bar m_n(\alpha,\phi)'W\bar m_n(\alpha,\phi).
+ \label{eq:gmm}
+\end{equation}
+Under the optimal weighting matrix, $W_{\mathrm{opt}}=\Sigma^{-1}$, where
+\begin{equation}
+ \Sigma=\Var(m_i(\theta_0))=\E[m_i(\theta_0)m_i(\theta_0)'],
+\end{equation}
+because the population moments have mean zero. In the two-step estimator, I first use $W_0=I_3$ to obtain $\widehat\theta_1$, then estimate
+\begin{equation}
+ \widehat\Sigma=\frac{1}{n}\sum_{i=1}^n m_i(\widehat\theta_1)m_i(\widehat\theta_1)',
+ \qquad \widehat W_{\mathrm{opt}}=\widehat\Sigma^{-1}.
+ \label{eq:Shat}
+\end{equation}
+The second-step estimate uses $\widehat W_{\mathrm{opt}}$ in equation~\eqref{eq:gmm}. Its asymptotic covariance is
+\begin{equation}
+ \sqrt n(\widehat\theta_{\mathrm{GMM}}-\theta_0)\overset{d}{\longrightarrow}
+ N(0,V_{\mathrm{GMM}}),
+ \qquad V_{\mathrm{GMM}}=(G'\Sigma^{-1}G)^{-1}.
+ \label{eq:gmm-variance}
+\end{equation}
+Thus, the approximate covariance of $\widehat\theta_{\mathrm{GMM}}$ is $V_{\mathrm{GMM}}/n$.
+
+\subsection{MLE}\label{sec:mle}
+
+MLE identification requires the population expected log-likelihood to be uniquely maximized at the true parameter $\theta_0=(\alpha_0,\phi_0,\sigma_{u,0})$. Under the baseline assumption,
+\begin{equation}
+ u_i\mid A_i,s_i,K_i\sim N(0,\sigma_u^2)
+ \quad\Longrightarrow\quad
+ Y_i\mid A_i,s_i,K_i\sim N\!\left(\frac{A_i^\alpha-1+s_i}{\phi},\frac{\sigma_u^2}{\phi^2}\right).
+\end{equation}
+The conditional density is
+\begin{equation}
+ f(Y_i\mid A_i,s_i,K_i;\theta)
+ =\frac{\phi}{\sqrt{2\pi}\sigma_u}
+ \exp\!\left[-\frac{(A_i^\alpha-1+s_i-\phi Y_i)^2}{2\sigma_u^2}\right],
+ \qquad \phi,\sigma_u>0.
+\end{equation}
+The log-likelihood is
+\begin{align}
+ \ell_n(\theta)&=\sum_{i=1}^n\left[
+ \log\phi-\log\sigma_u-\frac12\log(2\pi)
+ -\frac{(A_i^\alpha-1+s_i-\phi Y_i)^2}{2\sigma_u^2}\right],
+ \label{eq:likelihood}\\
+ \widehat\theta_{\mathrm{MLE}}&=\arg\max_{\theta\in(0,\infty)^3}\ell_n(\theta).
+\end{align}
+Equivalently, the numerical routine minimizes the negative log-likelihood. An interior estimate satisfies the sum of the individual score contributions equal to zero, although it does not require each observation's score to be zero. Let $q_i=A_i^\alpha-1+s_i-\phi Y_i$, $a_i=A_i^\alpha\ln A_i$, and $b_i=A_i^\alpha(\ln A_i)^2$. The first-order conditions are
+\begin{equation}
+ \sum_{i=1}^n\begin{pmatrix}
+ -q_i a_i/\sigma_u^2\\
+ 1/\phi+q_iY_i/\sigma_u^2\\
+ -1/\sigma_u+q_i^2/\sigma_u^3
+ \end{pmatrix}=0.
+ \label{eq:mle-foc}
+\end{equation}
+The Hessian of the negative log-likelihood is
+\begin{equation}
+\frac{\partial^2[-\ell_n(\theta)]}{\partial\theta\,\partial\theta'}=\begin{pmatrix}
+ \frac{\sum_i(a_i^2+q_ib_i)}{\sigma_u^2} & -\frac{\sum_i a_iY_i}{\sigma_u^2} & -\frac{2\sum_iq_ia_i}{\sigma_u^3}\\[5pt]
+ -\frac{\sum_i a_iY_i}{\sigma_u^2} & \frac{n}{\phi^2}+\frac{\sum_iY_i^2}{\sigma_u^2} & \frac{2\sum_iq_iY_i}{\sigma_u^3}\\[5pt]
+ -\frac{2\sum_iq_ia_i}{\sigma_u^3} & \frac{2\sum_iq_iY_i}{\sigma_u^3} & -\frac{n}{\sigma_u^2}+\frac{3\sum_iq_i^2}{\sigma_u^4}
+\end{pmatrix}.
+ \label{eq:hessian}
+\end{equation}
+For the variance calculation, let $H$ be the expected Hessian of the negative log-likelihood contribution for one observation, evaluated at the true parameter. Under correct specification and regularity conditions, the asymptotic covariance of $\sqrt n(\widehat\theta_{\mathrm{MLE}}-\theta_0)$ is $H^{-1}$, so the approximate covariance of $\widehat\theta_{\mathrm{MLE}}$ is $H^{-1}/n$. In practice, the expected Hessian is replaced with its sample analogue at the estimate.
+
+\subsection{OLS and the delta method in the subsidy experiment}
+
+In scenario 5, the reduced-form regression is
+\begin{equation}
+ Y_i=\beta_0+\beta_1T_i+\epsilon_i,
+ \qquad X_i=(1,T_i)'.
+\end{equation}
+Because treatment is randomly assigned, $\E[\epsilon_i\mid T_i]=0$ and OLS identifies the treatment effect $\beta_1=\eta/\phi$. Under homoskedasticity, the asymptotic covariance of the OLS coefficient vector is $\sigma_\epsilon^2\E[X_iX_i']^{-1}$.
+
+For MLE and GMM, Taking the partial derivative of the outcome equation with respect to the subsidy gives
+\[
+\frac{\partial Y_i}{\partial s_i}
+=
+\frac{\partial}{\partial s_i}
+\left(\frac{A_i^\alpha-1+s_i-u_i}{\phi}\right)
+=
+\frac{1}{\phi}.
+\]
+Since \(s_i=\eta T_i\), the treatment effect is
+\[
+\beta_1
+=
+\frac{\partial Y_i}{\partial T_i}
+=
+\frac{\partial Y_i}{\partial s_i}\frac{\partial s_i}{\partial T_i}
+=
+\frac{\eta}{\phi}.
+\] Its gradient, written as a row vector with respect to $(\alpha,\phi)$, is
+\begin{equation}
+ J=\begin{pmatrix}0&-\eta/\phi^2\end{pmatrix}.
+\end{equation}
+If $V$ is the asymptotic covariance matrix of $\sqrt n(\widehat\alpha-\alpha_0,\widehat\phi-\phi_0)'$, the delta method gives
+\begin{equation}
+ \sqrt n(\widehat\beta_1-\beta_1)\overset{d}{\longrightarrow}N(0,JVJ'),
+ \qquad \Var(\widehat\beta_1)\approx\frac{1}{n}JVJ'
+ =\frac{\eta^2}{\phi^4}\frac{V_{\phi\phi}}{n}.
+ \label{eq:delta}
+\end{equation}
+
+\section{Theoretical Performance under Each Specification}\label{sec:theory}
+
+\paragraph{Baseline.} Under the baseline data-generating process, all assumptions of GMM and MLE hold: $u_i$ is generated independently of $A_i,s_i,K_i$ from the normal distribution specified by MLE. The population moment conditions equal zero at $\theta_0$, and the conditional likelihood is correctly specified. Under identification, GMM and MLE are consistent. Their standard errors should also be appropriate asymptotically because the assumptions used to derive their variance formulas hold.
+
+\paragraph{Model misspecification.} In this scenario, the true outcome is the capped value in equation~\eqref{eq:cap}, while GMM and MLE estimate the uncapped model in equation~\eqref{eq:model}. Thus the observed outcome is no greater than its unconstrained counterpart when the cap binds. I initially expected $\widehat\alpha<\alpha_0$ and $\widehat\phi>\phi_0$, because the derivative of the uncapped conditional mean with respect to $\alpha$ is positive for $A_i>1$ and its derivative with respect to $\phi$ is negative. Albeit these one-parameter derivatives do not by themselves determine the values of $\alpha$ and $\phi$ under the cap.
+
+\paragraph{Incorrect shock distribution.} The conditional distribution of $Y_i$ is used in the usual likelihood argument and in the conventional MLE variance formula. A misspecified shock distribution means that the normal likelihood is not the true likelihood, so $\widehat\theta_{MLE}$ is not guaranteed to be consistent and the usual Cramér-Rao Lower Bound standard errors are not guaranteed to be correct. GMM's population moment conditions remain valid because $u_i$ is generated independently of $A_i,s_i,K_i$ and has mean zero. For MLE, I will later show that the expected score at the true parameter is also zero under the zero conditional-mean and homoskedasticity assumptions, even when $u_i$ is nonnormal; the proof for this is given in Appendix~\ref{app:robustness}. Thus the normal quasi-MLE can remain consistent for the parameters when the conditional mean and variance are correctly specified, although its conventional standard errors may need a sandwich correction.
+
+\paragraph{Zero conditional-mean violation.} In this scenario, equation~\eqref{eq:bad-u} makes $\E[u_i\mid A_i,s_i]\ne0$, even though $\E[u_i]=0$. Since $\Var(A_i)=0.12$,
+\begin{equation}
+ \Var(u_i)=\sigma_u^2+0.12\gamma^2.
+\end{equation}
+At the true parameter, the expected MLE score for $\sigma_u$ is
+\begin{align}
+ \E\left[-\frac{1}{\sigma_{u,0}}+\frac{u_i^2}{\sigma_{u,0}^3}\right]
+ &=-\frac{1}{\sigma_{u,0}}+
+ \frac{\sigma_{u,0}^2+\gamma^2\Var(A_i)}{\sigma_{u,0}^3}
+ =\frac{\gamma^2\Var(A_i)}{\sigma_{u,0}^3}\ne0.
+\end{align}
+The GMM restriction also fails, since $\E[A_iu_i]=\gamma\Var(A_i)\ne0$. Therefore, the baseline consistency arguments for both estimators do not apply.
+
+\paragraph{Random subsidy experiment.} Since treatment is random and firms respond according to the model, OLS, GMM, and MLE should estimate the same causal effect $\eta/\phi$. The question in this scenario is how their precision compares.
+
+\section{Results}\label{sec:results}
+
+To explore estimator performance under the five scenarios, I draw datasets of 1,000 observations and perform 1,000 simulation replications for each scenario. I use $\theta_0=(\alpha_0,\phi_0,\sigma_{u,0})=(0.75,1.5,0.1)$, $\gamma=0.5$, and $\eta=0.2$. I report bias, Monte Carlo standard deviation, median absolute deviation, and median absolute error, defined as
+\begin{align}
+ \operatorname{Bias}(\widehat\theta)&=\frac1R\sum_{r=1}^R(\widehat\theta_r-\theta_0),\\
+ \operatorname{MCSD}(\widehat\theta)&=\sqrt{\frac{1}{R-1}\sum_{r=1}^R(\widehat\theta_r-\overline{\widehat\theta})^2},\\
+ \operatorname{MAD}(\widehat\theta)&=\operatorname{median}_r\left|\widehat\theta_r-\operatorname{median}_j(\widehat\theta_j)\right|,\\
+ \operatorname{MedianAE}(\widehat\theta)&=\operatorname{median}_r|\widehat\theta_r-\theta_0|.
+\end{align}
+I also report the average theoretical standard error for each estimator and coverage: the fraction of replications in which the 95\% confidence interval includes the true parameter. For MLE, I use the Cramér-Rao Lower Bound asymptotic on variance, which is the inverse Hessian of the negative log-likelihood as derived in Section~\ref{sec:mle}. For GMM, I use the variance formula under the estimated optimal weighting matrix $\widehat W_{\mathrm{opt}}=\widehat\Sigma^{-1}$. For the subsidy experiment, I use the delta method for MLE and GMM and the homoskedastic variance formula for OLS. Tables~\ref{tab:mc_alpha_phi} and~\ref{tab:mc_beta1} report the results for scenarios 1--4 and scenario 5, respectively.
 
 
 \begin{table}[htbp]
@@ -131,6 +345,50 @@ Scenario & Estimator
 }
 \end{table}
 
+
+\begin{table}[htbp]
+\centering
+\caption{Monte Carlo performance for $\beta_1$}
+\label{tab:mc_beta1}
+\begin{threeparttable}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.8cm}l*{6}{r}}
+\toprule
+Scenario & Estimator
+& Bias & \shortstack{Standard\\deviation}
+& \shortstack{Median abs.\\dev.}
+& \shortstack{Median abs.\\error}
+& \shortstack{Avg.\\theoretical SE}
+& Coverage \\
+\midrule
+\multirow{3}{2.8cm}{\raggedright Randomized subsidy} & MLE
+& 0.0002 & 0.0034 & 0.0023 & 0.0023 & 0.0034 & 0.9630 \\
+  & GMM
+& 0.0003 & 0.0034 & 0.0023 & 0.0023 & 0.0035 & 0.9590 \\
+  & OLS
+& 0.0004 & 0.0107 & 0.0072 & 0.0072 & 0.0110 & 0.9540 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item \textit{Notes:} Firms are randomly assigned a subsidy, allowing comparison of the MLE and GMM estimates with OLS.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+First, consider the baseline data-generating process. We observe low sample bias and similar standard deviations for MLE and GMM. Their Monte Carlo standard deviations are similar to their average theoretical standard errors. This is consistent with the baseline assumptions holding. MLE and GMM coverage for $\alpha$ and $\phi$ is close to 95\%, as expected when the standard errors are correctly estimated asymptotically.
+
+Next, consider the financing-constraint misspecification. I initially predicted negative bias for $\alpha$ and positive bias for $\phi$ based on the partial derivatives of the uncapped conditional mean. The sample biases are similar in magnitude for GMM and MLE across both parameters, but the bias is much larger in magnitude for $\alpha$ than for $\phi$. Firms with higher productivity may be disproportionately affected by the financing constraint because they tend to have higher unconstrained investment and therefore a larger investment-to-capital ratio. The cap may weaken the observed relationship between $A_i$ and $Y_i$, which the estimator can reflect by lowering $\alpha$. The parameter $\phi$ changes the overall scale of predicted investment, while the cap affects only some firms. Its estimate adjusts jointly with $\alpha$, so the one-parameter intuition does not determine the sign of its bias. In the simulation, the bias in $\phi$ is also negative, contrary to my initial prediction. Figures~\ref{fig:alpha_hist} and~\ref{fig:phi_hist} show the estimate distributions.
+
+I expected the incorrect shock distribution to affect MLE, possibly introducing bias and a difference between theoretical standard errors and Monte Carlo standard deviations. GMM's performance is similar to the baseline, with slightly larger sample bias and standard deviation. MLE also reports sample bias and Monte Carlo standard deviations similar to the baseline, with slightly lower bias and slightly higher Monte Carlo standard deviation. This result suggests that MLE may be robust to this shock-distribution misspecification in this model. To further explore this result, I examine the consistency of MLE under misspecification of the error distribution. The expected score vector can be viewed as a population moment condition. If the expected score equals zero under assumptions that do not specify the distribution of \(u_i\), and the Jacobian of the score moments has full column rank, this supports consistency of MLE despite the distributional misspecification. For this model, the argument requires zero conditional mean and homoskedasticity. The details are provided in Appendix~\ref{app:robustness}. This may explain why the sample bias was close to zero in this scenario. Although the error distribution was misspecified, \(u_i\) was still generated independently of the other variables in the model. 
+
+The fourth scenario generates $u_i$ that violates $\E[Z_iu_i]=0$ and $\E[u_i\mid A_i,s_i]=0$. This violates the identifying conditions used by both GMM and MLE. As expected, both estimators show substantial bias in $\alpha$ and $\phi$. There is also a larger difference between average theoretical standard errors and Monte Carlo standard deviations, suggesting that the baseline variance formulas do not describe sampling variation well under this violation.
+
+Lastly, the subsidy-experiment results are reported in Table~\ref{tab:mc_beta1}. The sample bias of $\beta_1$ for all estimators is close to zero. Monte Carlo standard deviations are also similar to the theoretical standard errors. In this scenario, the assumptions of all three estimators are satisfied, so the estimators target the same causal effect. MLE and GMM are more precise than OLS in the reported simulation. MLE and GMM use information about productivity $A_i$ to separate productivity's contribution to $Y_i$ from the subsidy effect. Treatment-only OLS does not use $A_i$, so productivity variation contributes additional residual variation.
+
+
 \begin{figure}[htbp]
 \centering
 \caption{Monte Carlo distributions for $\alpha$ across the simulation scenarios}
@@ -149,6 +407,7 @@ Scenario & Estimator
 
 \section{Appendix}
 \subsection{Proof of Consistency of MLE Under Error Distribution Misspecification}
+\label{app:robustness}
 
 Let
 \[
@@ -684,7 +943,36 @@ conditional mean and homoskedasticity.
 
 \section{References}
 
-\bibliographystyle{aer}
-\bibliography{references}
+\begin{thebibliography}{99}
+\bibitem[Andrews et al.(2017)Andrews, Gentzkow, and Shapiro]{AndrewsGentzkowShapiro2017}
+Andrews, Isaiah, Matthew Gentzkow, and Jesse M. Shapiro. 2017.
+``Measuring the Sensitivity of Parameter Estimates to Estimation Moments.''
+\emph{The Quarterly Journal of Economics} 132 (4): 1553--1592.
+\href{https://doi.org/10.1093/qje/qjx023}{https://doi.org/10.1093/qje/qjx023}.
+
+\bibitem[Andrews et al.(2025)Andrews, Barahona, Gentzkow, Rambachan, and Shapiro]{AndrewsEtAl2025}
+Andrews, Isaiah, Nano Barahona, Matthew Gentzkow, Ashesh Rambachan, and Jesse M. Shapiro. 2025.
+``Structural Estimation under Misspecification: Theory and Implications for Practice.''
+\emph{The Quarterly Journal of Economics} 140 (3): 1801--1855.
+\href{https://doi.org/10.1093/qje/qjaf018}{https://doi.org/10.1093/qje/qjaf018}.
+
+\bibitem[Berry et al.(1995)Berry, Levinsohn, and Pakes]{BerryLevinsohnPakes1995}
+Berry, Steven, James Levinsohn, and Ariel Pakes. 1995.
+``Automobile Prices in Market Equilibrium.'' \emph{Econometrica} 63 (4): 841--890.
+\href{https://doi.org/10.2307/2171802}{https://doi.org/10.2307/2171802}.
+
+\bibitem[Box(1979)]{Box1979}
+Box, George E. P. 1979. ``Robustness in the Strategy of Scientific Model Building.''
+In \emph{Robustness in Statistics}, edited by Robert L. Launer and Graham N. Wilkinson, 201--236. New York: Academic Press.
+
+\bibitem[Hayashi(1982)]{Hayashi1982}
+Hayashi, Fumio. 1982. ``Tobin's Marginal $q$ and Average $q$: A Neoclassical Interpretation.''
+\emph{Econometrica} 50 (1): 213--224.
+
+\bibitem[Whited(1992)]{Whited1992}
+Whited, Toni M. 1992. ``Debt, Liquidity Constraints, and Corporate Investment: Evidence from Panel Data.''
+\emph{The Journal of Finance} 47 (4): 1425--1460.
+\href{https://doi.org/10.1111/j.1540-6261.1992.tb04664.x}{https://doi.org/10.1111/j.1540-6261.1992.tb04664.x}.
+\end{thebibliography}
 
 \end{document}
