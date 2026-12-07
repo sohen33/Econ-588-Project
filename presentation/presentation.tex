@@ -1,0 +1,384 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\definecolor{ink}{HTML}{1B2A4A}
+\definecolor{accent}{HTML}{3A7CA5}
+\definecolor{accent2}{HTML}{E9A44C}
+\definecolor{light}{HTML}{EEF3F8}
+\definecolor{mist}{HTML}{5A6577}
+\definecolor{good}{HTML}{2E7D32}
+\definecolor{bad}{HTML}{B23A48}
+
+\usecolortheme{default}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=white,bg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{bg=light}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accent2}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.2ex,dp=1.2ex,leftskip=0.6cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+  \end{beamercolorbox}%
+  {\color{accent2}\rule{0.85\paperwidth}{2pt}}}
+\setbeamertemplate{itemize item}{\small\raise0.5pt\hbox{\donotcoloroutermaths$\blacktriangleright$}}
+\setbeamertemplate{footline}{}
+
+\newcommand{\highlight}[1]{\textcolor{accent}{\textbf{#1}}}
+\newcommand{\badtext}[1]{\textcolor{bad}{\textbf{#1}}}
+
+\title{Structural Estimation Under Misspecification}
+\subtitle{Comparing GMM and Maximum Likelihood in a Firm Investment Model}
+\author{Soren Pack}
+\institute{ECON 588}
+\date{Fall 2026}
+
+\begin{document}
+
+% Title page
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[ink] (current page.north west) rectangle ([yshift=-2.2cm]current page.north east);
+    \fill[accent2] ([yshift=-2.2cm]current page.north west)
+      rectangle ([yshift=-2.32cm]current page.north east);
+  \end{tikzpicture}
+  \vspace{1.3cm}
+  {\color{ink}\Large\bfseries Structural Estimation Under Misspecification}\\[5pt]
+  {\color{accent}\normalsize Comparing GMM and Maximum Likelihood in a Firm Investment Model}\\[18pt]
+  {\bfseries Soren Pack}\\[3pt]
+  {\color{mist}\small ECON 588}\\[8pt]
+  {\color{mist}\small Fall 2026}
+\end{frame}}
+
+% Table of contents
+\begin{frame}{Presentation Overview}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+    \begin{enumerate}
+      \item Research question
+      \item Firm investment model
+      \item Data-generating process
+      \item Estimators
+    \end{enumerate}
+    \column{0.48\textwidth}
+    \begin{enumerate}\setcounter{enumi}{4}
+      \item Monte Carlo results
+      \item Conclusions
+    \end{enumerate}
+  \end{columns}
+\end{frame}
+
+% Research question and model
+\begin{frame}{Research Question}
+  \begin{block}{Question}
+    How do \highlight{GMM} and \highlight{maximum likelihood (MLE)} perform when the
+    structural investment model or its identifying assumptions are misspecified?
+  \end{block}
+
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \textbf{Firm objective}
+      \[
+      \max_{I_i}\left[
+      A_i^\alpha I_i-(1-s_i)I_i-\frac{\phi}{2}\frac{I_i^2}{K_i}-u_iI_i
+      \right]
+      \]
+      with \((1-s_i)I_i\leq B_i\) when constrained.
+
+    \column{0.50\textwidth}
+      \textbf{Unconstrained outcome}
+      \[
+      Y_i=\frac{I_i}{K_i}
+      =\frac{A_i^\alpha-1+s_i-u_i}{\phi}.
+      \]
+      Estimate \((\alpha,\phi)\); MLE also estimates \(\sigma_u\).
+  \end{columns}
+\end{frame}
+
+% DGP
+\begin{frame}{Data-Generating Process}
+  \small
+  \begin{columns}[T]
+    \column{0.58\textwidth}
+      \textbf{Common draws}
+      \[
+      A_i\sim U(0.8,2),\quad s_i\sim U(0,0.2),\quad K_i\sim U(1,10)
+      \]
+      \[
+      u_i\sim N(0,\sigma_u^2),\qquad
+      (\alpha_0,\phi_0,\sigma_{u,0})=(0.75,1.5,0.1)
+      \]
+
+      \textbf{Five scenarios}
+      \begin{enumerate}\small
+        \item Baseline: correctly specified model
+        \item Financing constraint: observed output is capped
+        \item Incorrect shock distribution: true shock has Student-$t$ tails
+        \item Conditional-mean violation: \(u_i=\gamma(A_i-1.4)+\epsilon_i\)
+        \item Random subsidy experiment: \(s_i=\eta T_i,\ T_i\sim\mathrm{Bernoulli}(0.5)\)
+      \end{enumerate}
+
+    \column{0.42\textwidth}
+      \begin{block}{Simulation design}
+        1,000 observations\\
+        1,000 Monte Carlo replications per scenario
+      \end{block}
+      \begin{block}{Model used for estimation}
+        Uncapped model with normally distributed $u_i$
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% DGP visualization
+\begin{frame}{DGP Visualization: Three Misspecification Mechanisms}
+  \begin{columns}[T]
+    \column{0.33\textwidth}
+      \begin{block}{Financing constraint}
+        \[
+        Y_i=\min\{Y_{i,\mathrm{unc}},Y_{i,\mathrm{cap}}\}
+        \]
+        approximately 10.5\% of firms are capped
+      \end{block}
+    \column{0.33\textwidth}
+      \begin{block}{Shock distribution}
+        \[
+        u_i=\sigma_u\frac{t_{5,i}}{\sqrt{5/3}}
+        \]
+        MLE continues to assume normality
+      \end{block}
+    \column{0.33\textwidth}
+      \begin{block}{Conditional mean}
+        \[
+        E[u_i\mid A_i,s_i]
+        =\gamma(A_i-1.4)\neq0
+        \]
+        GMM moments and MLE score are affected
+      \end{block}
+  \end{columns}
+  \vfill
+  \centering
+  \begin{tikzpicture}[node distance=10mm,every node/.style={font=\footnotesize},
+    b/.style={draw=accent,fill=light,rounded corners=2pt,minimum height=10mm,
+              minimum width=25mm,align=center}]
+    \node[b](draw){Draw productivity\\subsidy, and shock};
+    \node[b,right=of draw](model){Generate $Y_i$};
+    \node[b,right=of model](miss){Apply scenario\\misspecification};
+    \node[b,right=of miss,fill=accent2!25](estimate){Estimate with\\MLE and GMM};
+    \draw[-{Stealth},accent,thick](draw)--(model);
+    \draw[-{Stealth},accent,thick](model)--(miss);
+    \draw[-{Stealth},accent,thick](miss)--(estimate);
+  \end{tikzpicture}
+\end{frame}
+
+% Estimators
+\begin{frame}{Estimators: GMM}
+  \footnotesize
+  \begin{columns}[T]
+    \column{0.54\textwidth}
+      \textbf{Moment conditions}
+      \[
+      r_i(\alpha,\phi)=A_i^\alpha-1+s_i-\phi Y_i,
+      \quad m_i=Z_i r_i,\quad Z_i=(1,A_i,s_i)'
+      \]
+      \[
+      E[m_i(\alpha_0,\phi_0)]=0
+      \]
+
+      \textbf{Two-step GMM}
+      \[
+      \widehat\theta_{\mathrm{GMM}}
+      =\arg\min_{\theta}\bar m_n(\theta)'\widehat W_{\mathrm{opt}}\bar m_n(\theta)
+      \]
+      \[
+      \widehat W_{\mathrm{opt}}=\widehat\Sigma^{-1},\qquad
+      V_{\mathrm{GMM}}=(G'\Sigma^{-1}G)^{-1}.
+      \]
+
+    \column{0.46\textwidth}
+      \begin{block}{Strength}
+        Uses moment conditions; it does not require the full shock distribution.
+      \end{block}
+      \begin{block}{Key identifying assumption}
+        \(E[Z_i u_i]=0\) and the moment Jacobian has full rank.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Estimator: Maximum Likelihood}
+  \small
+  \begin{columns}[T,onlytextwidth]
+    \column{0.72\textwidth}
+      \[
+      f(Y_i\mid A_i,s_i,K_i;\theta)
+      =\frac{\phi}{\sqrt{2\pi}\sigma_u}
+      \exp\left[-\frac{(A_i^\alpha-1+s_i-\phi Y_i)^2}{2\sigma_u^2}\right].
+      \]
+      \[
+      \widehat\theta_{\mathrm{MLE}}
+      =\arg\max_{\theta}\sum_{i=1}^{n}\log f(Y_i\mid A_i,s_i,K_i;\theta).
+      \]
+      \textbf{Interior maximum:} let \(q_i=A_i^\alpha-1+s_i-\phi Y_i\). Then
+      \[
+      E\!\left[
+      \left(
+      -\frac{q_iA_i^\alpha\ln(A_i)}{\sigma_u^2},
+      \frac{1}{\phi}+\frac{q_iY_i}{\sigma_u^2},
+      -\frac{1}{\sigma_u}+\frac{q_i^2}{\sigma_u^3}
+      \right)'\right]=0.
+      \]
+      Equivalently,
+      \[
+      \frac1n\sum_{i=1}^{n}s_i(\widehat\theta)=0.
+      \]
+
+    \column{0.28\textwidth}
+      \begin{block}{Variance}
+        \[
+        V_{\mathrm{MLE}}=\frac{H^{-1}}{n},
+        \]
+        where \(H\) is the expected Hessian of the negative log-likelihood contribution.
+        When the model and regularity assumptions are satisfied, this is the
+        \highlight{lowest possible variance}: the Cramér-Rao lower bound.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Benchmark: OLS in the Subsidy Experiment}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{OLS in the subsidy experiment}
+      \[
+      Y_i=\beta_0+\beta_1T_i+\epsilon_i
+      \]
+      \[
+      \beta_1=\frac{\eta}{\phi}
+      \]
+      Under random treatment,
+      \[
+      E[\epsilon_i\mid T_i]=0.
+      \]
+
+    \column{0.52\textwidth}
+      \begin{block}{Comparison}
+        MLE and GMM use productivity information. OLS uses only treatment, so it should be less efficient.
+      \end{block}
+      \begin{itemize}
+        \item MLE and GMM estimate the structural model.
+        \item OLS estimates the reduced-form treatment effect.
+        \item The structural result is mapped to \(\beta_1=\eta/\phi\).
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% Results key table
+\begin{frame}{Main Monte Carlo Results: $\alpha$ and $\phi$}
+  \tiny
+  \setlength{\tabcolsep}{1.2pt}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}l*{12}{r}@{}}
+    \toprule
+    & & \multicolumn{6}{c}{$\alpha$}
+    & \multicolumn{6}{c}{$\phi$} \\
+    \cmidrule(lr){3-8}\cmidrule(lr){9-14}
+    Scenario & Estimator
+    & Bias & SD & MAD & Median AE & Theor.\ SE & Coverage
+    & Bias & SD & MAD & Median AE & Theor.\ SE & Coverage \\
+    \midrule
+    \multirow{2}{2.2cm}{\raggedright Baseline} & MLE
+    & 0.0013 & 0.0256 & 0.0171 & 0.0174 & 0.0261 & 0.953
+    & 0.0033 & 0.0503 & 0.0342 & 0.0339 & 0.0519 & 0.955 \\
+      & GMM
+    & 0.0006 & 0.0265 & 0.0171 & 0.0171 & 0.0267 & 0.953
+    & 0.0018 & 0.0521 & 0.0340 & 0.0337 & 0.0531 & 0.954 \\
+    \addlinespace
+    \multirow{2}{2.2cm}{\raggedright Financing constraint} & MLE
+    & -0.0576 & 0.0198 & 0.0139 & 0.0570 & 0.0203 & 0.210
+    & -0.0199 & 0.0355 & 0.0252 & 0.0274 & 0.0375 & 0.900 \\
+      & GMM
+    & -0.0524 & 0.0203 & 0.0145 & 0.0520 & 0.0203 & 0.289
+    & -0.0135 & 0.0365 & 0.0254 & 0.0264 & 0.0363 & 0.920 \\
+    \addlinespace
+    \multirow{2}{2.2cm}{\raggedright Incorrect shock distribution} & MLE
+    & -0.0005 & 0.0269 & 0.0180 & 0.0183 & 0.0260 & 0.951
+    & -0.0002 & 0.0537 & 0.0356 & 0.0366 & 0.0516 & 0.945 \\
+      & GMM
+    & -0.0012 & 0.0275 & 0.0188 & 0.0192 & 0.0264 & 0.947
+    & -0.0016 & 0.0551 & 0.0366 & 0.0380 & 0.0524 & 0.943 \\
+    \addlinespace
+    \multirow{2}{2.2cm}{\raggedright Conditional mean violation} & MLE
+    & -0.5566 & 0.0117 & 0.0058 & 0.5579 & 0.0093 & 0.000
+    & -0.7902 & 0.0165 & 0.0097 & 0.7917 & 0.0162 & 0.000 \\
+      & GMM
+    & -0.6301 & 0.0107 & 0.0072 & 0.6299 & 0.0073 & 0.000
+    & -0.9358 & 0.0172 & 0.0118 & 0.9354 & 0.0119 & 0.000 \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{frame}
+
+% Distributions
+\begin{frame}{Estimator Distributions Across Scenarios}
+  \begin{columns}[T]
+    \column{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../results/figures/alpha_hist.png}
+    \column{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../results/figures/phi_hist.png}
+  \end{columns}
+\end{frame}
+
+% Subsidy result
+\begin{frame}{Randomized Subsidy: Precision of $\beta_1$}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        Estimator & Bias & MCSD & Theoretical SE & Coverage \\
+        \midrule
+        MLE & 0.0002 & 0.0034 & 0.0034 & 0.963 \\
+        GMM & 0.0003 & 0.0034 & 0.0035 & 0.959 \\
+        OLS & 0.0004 & 0.0107 & 0.0110 & 0.954 \\
+        \bottomrule
+      \end{tabular}
+    \column{0.45\textwidth}
+      \begin{block}{Interpretation}
+        MLE and GMM are about \highlight{three times more precise} than OLS.
+      \end{block}
+      \begin{itemize}
+        \item All estimators have near-zero bias.
+        \item Monte Carlo and theoretical SEs are similar.
+        \item Coverage is close to 95\%.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% Conclusion
+\begin{frame}{Conclusion}
+  \begin{enumerate}
+    \item \highlight{Under correct specification}, GMM and MLE perform similarly:
+      low bias and near-nominal coverage.
+    \item \highlight{Under model misspecification}, the financing constraint has a larger
+      effect on $\alpha$ than on $\phi$, with substantial bias and low coverage.
+    \item \highlight{MLE is robust to error-term distribution misspecification} in this model:
+      Student-$t$ shocks produced performance close to the baseline case.
+    \item \highlight{MLE and GMM are substantially more precise in the subsidy experiment}
+      because they use productivity and structural model information, whereas OLS uses only treatment.
+  \end{enumerate}
+\end{frame}
+
+\end{document}
