@@ -3,7 +3,6 @@ from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
 import numdifftools as nd
-from data_generation.data_generation import generate_1, generate_2, generate_3, generate_4, generate_5
 
 # Moment conditions function
 def gmm_moment(params, data):

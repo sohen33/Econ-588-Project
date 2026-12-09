@@ -41,7 +41,10 @@ def simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
+  # Save as dataframe and add columns for theoretical standard errors
   results = pd.DataFrame(results)
+
+  # MLE coverage
   results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
   results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
   results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
@@ -49,6 +52,7 @@ def simulation_1(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
   results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
   results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
 
+  # GMM coverage
   results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
   results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
   results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
@@ -95,7 +99,10 @@ def simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
+  # Save as dataframe and add columns for theoretical standard errors
   results = pd.DataFrame(results)
+
+  # MLE coverage
   results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
   results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
   results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
@@ -103,6 +110,7 @@ def simulation_2(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
   results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
   results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
 
+  # GMM coverage
   results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
   results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
   results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
@@ -149,7 +157,10 @@ def simulation_3(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
         "se_phi_gmm": se_phi_gmm,
     })
 
+  # Save as dataframe and add columns for theoretical standard errors
   results = pd.DataFrame(results)
+
+  # MLE coverage
   results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
   results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
   results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
@@ -157,6 +168,7 @@ def simulation_3(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng):
   results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
   results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
 
+  # GMM coverage
   results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
   results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
   results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
@@ -206,6 +218,8 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
 
   # Save as dataframe and add columns for theoretical standard errors
   results = pd.DataFrame(results)
+
+  # MLE coverage
   results["lb_alpha_mle"] = results["alpha_mle"] - 1.96 * results["se_alpha_mle"]
   results["ub_alpha_mle"] = results["alpha_mle"] + 1.96 * results["se_alpha_mle"]
   results["cover_alpha_mle"] = (results["alpha_true"] > results["lb_alpha_mle"]) & (results["alpha_true"] < results["ub_alpha_mle"])
@@ -213,6 +227,7 @@ def simulation_4(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, strength_of_
   results["ub_phi_mle"] = results["phi_mle"] + 1.96 * results["se_phi_mle"]
   results["cover_phi_mle"] = (results["phi_true"] > results["lb_phi_mle"]) & (results["phi_true"] < results["ub_phi_mle"])
 
+  # GMM coverage
   results["lb_alpha_gmm"] = results["alpha_gmm"] - 1.96 * results["se_alpha_gmm"]
   results["ub_alpha_gmm"] = results["alpha_gmm"] + 1.96 * results["se_alpha_gmm"]
   results["cover_alpha_gmm"] = (results["alpha_true"] > results["lb_alpha_gmm"]) & (results["alpha_true"] < results["ub_alpha_gmm"])
@@ -289,7 +304,8 @@ def simulation_5(n_obs, n_iter, alpha_true, phi_true, sigma_u, rng, size_of_subs
         "se_beta1_gmm": se_beta1_gmm,
         "se_beta1_ols": se_beta1_ols,
     })
-
+    
+  # Save as dataframe and add columns for theoretical standard errors
   results = pd.DataFrame(results)
   results['beta1_gmm'] = size_of_subsidy / results['phi_gmm']
   results['beta1_mle'] = size_of_subsidy / results['phi_mle']

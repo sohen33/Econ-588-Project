@@ -3,8 +3,6 @@
 from scipy.optimize import minimize
 import pandas as pd
 import numpy as np
-import numdifftools as nd
-from data_generation.data_generation import generate_1, generate_2, generate_3, generate_4, generate_5
 
 # Define MLE objective function
 def mle_objective(params, data):
@@ -52,7 +50,7 @@ def mle_minimization(data):
   a = A**alpha * np.log(A)
   b = A**alpha * np.log(A)**2
 
-# Hessian of -log-likelihood (in notes the hessian of the log-likelihood is written so must negate it, here we dont need to). 
+# Hessian of -log-likelihood (in notes the hessian of the log-likelihood is given so must negate it, here we dont need to). 
 # Using analytic hessian because numerical method was giving incorrect value for 2,2 entry (sigma u, sigma_u)
   hessian = np.array([  
 
@@ -78,6 +76,6 @@ def mle_minimization(data):
   cov_matrix = V / n_obs
   se_alpha, se_phi, se_sigma_u = np.sqrt(np.diag(cov_matrix))
 
-  return alpha, phi, sigma_u, se_alpha, se_phi, V[1, 1]
+  return alpha, phi, sigma_u, se_alpha, se_phi, V[1, 1] # Only need Var(phi) for delta method
 
 
