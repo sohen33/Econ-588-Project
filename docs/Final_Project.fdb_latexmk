@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796687149.29823 "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" "Final_Project.pdf" "Final_Project" 1796687151.54636 0
+["pdflatex"] 1796786508.15061 "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" "Final_Project.pdf" "Final_Project" 1796786509.26443 0
   "../results/figures/alpha_hist.png" 1796424621 56585 39866691beb05b9e8c2c7fa04f80318c ""
   "../results/figures/phi_hist.png" 1796424672 50368 2ce4b7fc54cc871dba264b5f83eef754 ""
   "C:/Users/soren/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1796623497 237642 48b5b6b511d04074a90439d4e29f0877 ""
@@ -149,10 +149,10 @@
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/tools/bm.sty" 1761901070 13389 9f718787b5d641dbc0271856c125f004 ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/tools/calc.sty" 1761901070 10374 2ffd4f27c7f90b8a300608069537743c ""
   "C:/Users/soren/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
-  "Final_Project.aux" 1796687151 5697 f0b4db9ae880ddd9193e39e2e1965422 "pdflatex"
-  "Final_Project.out" 1796687151 1911 1367637f1261738e99058c021117908c "pdflatex"
-  "Final_Project.tex" 1796687145 42458 6fb152406ea3254f17bd43211ce75750 ""
-  "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" 1796687145 42458 6fb152406ea3254f17bd43211ce75750 ""
+  "Final_Project.aux" 1796786509 5747 b0179462e1764da0f5fadd25edaced85 "pdflatex"
+  "Final_Project.out" 1796786509 1661 e608ee3b165613c58c2627c7aa119928 "pdflatex"
+  "Final_Project.tex" 1796786453 43240 f4c1855d3ce8fa18c73c00ad2879e5b2 ""
+  "c:/Users/soren/HW/Fall 2026/Econ 588/Project/Econ-588-Project/docs/Final_Project.tex" 1796786453 43240 f4c1855d3ce8fa18c73c00ad2879e5b2 ""
   (generated)
   "Final_Project.aux"
   "Final_Project.log"

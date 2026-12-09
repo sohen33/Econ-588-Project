@@ -21,6 +21,7 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\R}{\mathbb{R}}
+\newtheorem{proposition}{Proposition}
 
 \onehalfspacing
 \graphicspath{{../results/figures/}{results/figures/}}
@@ -38,11 +39,19 @@ Firm Investment Model
 
 \maketitle
 
+\begin{quote}
+\centering
+\large\itshape ``All models are wrong, but some are useful.''
+
+\vspace{4pt}
+\normalsize\upshape\hfill--- George E.\ P.\ Box \citep{Box1979}
+\end{quote}
+
 \section{Introduction}
 
-``All models are wrong, but some are useful'' \citep{Box1979}. Since its inception, economics has used models to better understand the world and make predictions about what will happen under certain conditions. In practice, structural estimation is one way to predict counterfactual outcomes that have never been observed in historical data. Because models are approximations of reality, functional-form misspecification is inevitable. It is useful to know how to interpret predictions generated from structural estimation while recognizing that simplifying assumptions may introduce misspecification.
+Since its inception, economics has used models to better understand the world and make predictions about what will happen under certain conditions. In practice, structural estimation is one way to predict counterfactual outcomes that have never been observed in historical data. Because models are approximations of reality, functional-form misspecification is inevitable. It is useful to know how to interpret predictions generated from structural estimation while recognizing that simplifying assumptions may introduce misspecification.
 
-In practice, many researchers define a true outcome $Y_i$ that depends causally on endogenous variables $D_i$ (e.g., prices) and included control variables $X_i$ (e.g., product characteristics). \citet{BerryLevinsohnPakes1995} provide an example of this kind of structural model. There are also instruments $Z_i$ that affect $D_i$ but do not directly affect $Y_i$. In GMM, the instruments are often functions of the controls and instruments, such as $f(X_i,Z_i)$. Researchers estimate the structural parameters by setting the population moments between structural residuals $R(Y_i,D_i,X_i;\theta)$ and these functions equal to zero.
+In practice, many researchers define a true outcome $Y_i$ that depends causally on endogenous variables $D_i$ (e.g., prices) and included control variables $X_i$ (e.g., product characteristics). \citet{BerryLevinsohnPakes1995} provide an example of this kind of structural model. There are also instruments $Z_i$ that affect $D_i$ but do not directly affect $Y_i$. In GMM, moment conditions are often constructed by multiplying structural residuals $R(Y_i,D_i,X_i;\theta)$ by functions of controls and instruments, such as $f(X_i,Z_i)$. Researchers estimate the structural parameters by setting the population expectations of these products to zero.
 
 In ``Structural Estimation under Misspecification: Theory and Implications for Practice,'' \citet{AndrewsEtAl2025} study how structural estimates behave when a model is misspecified. They then introduce a method in order to preserve validity of structural estimates under certain types of misspecification. \citet{AndrewsGentzkowShapiro2017} introduce a local measure of the relationship between parameter estimates and the moments of the data on which they depend. This measure can help predict how violations of identifying assumptions affect estimates by showing how each parameter estimate responds to changes in each moment.
 
@@ -66,7 +75,7 @@ I estimate $\alpha$ and $\phi$ with GMM and MLE. MLE also estimates $\sigma_u$, 
 
 \section{Data Generation}\label{sec:dgp}
 
-In all scenarios, I hold the assumptions imposed by MLE and GMM fixed, as well as the model they use for estimation. Unless otherwise specified, the variables are generated as
+I hold fixed the estimation model and the assumptions imposed by GMM and MLE across all scenarios. The DGP varies, so some scenarios violate one or more of these assumptions. Unless otherwise specified, the variables are generated as
 \[
 A_i \sim \operatorname{Uniform}(0.8, 2), \qquad
 s_i \sim \operatorname{Uniform}(0, 0.2), \qquad
@@ -79,7 +88,7 @@ K_i \sim \operatorname{Uniform}(1.0, 10.0).
  Y_i\mid A_i,s_i,K_i\sim N\!\left(\frac{A_i^{\alpha_0}-1+s_i}{\phi_0},\frac{\sigma_u^2}{\phi_0^2}\right).
 \end{equation}
 
-\item \textbf{Model misspecification.} In this scenario, the model used by GMM and MLE differs from the true underlying model. The true model has a financing constraint equal to a proportion of capital for each firm. This constraint binds for about 10\% of firms, creating an upper-capped outcome while the estimating model remains uncapped. To generate the data, I first calculate the unconstrained outcome and then impose the cap specified in Equation~\eqref{eq:firm-objective} . Let $b_i\sim U(0.2,1)$ and $B_i=b_iK_i$. Then
+\item \textbf{Model misspecification.} In this scenario, the model used by GMM and MLE differs from the true underlying model. The true model has a financing constraint equal to a proportion of capital for each firm. This constraint binds for about 10\% of firms, creating an upper-capped outcome while the estimating model remains uncapped. To generate the data, I first calculate the unconstrained outcome and then impose the cap specified in Equation~\eqref{eq:firm-objective}. Let $b_i\sim U(0.2,1)$ and $B_i=b_iK_i$. Then
 \begin{align}
  Y_{i,\mathrm{unc}}&=\frac{A_i^{\alpha_0}-1+s_i-u_i}{\phi_0},\\
  Y_{i,\mathrm{cap}}&=\frac{B_i}{(1-s_i)K_i}=\frac{b_i}{1-s_i},\\
@@ -249,9 +258,9 @@ If $V$ is the asymptotic covariance matrix of $\sqrt n(\widehat\alpha-\alpha_0,\
 
 \paragraph{Baseline.} Under the baseline data-generating process, all assumptions of GMM and MLE hold: $u_i$ is generated independently of $A_i,s_i,K_i$ from the normal distribution specified by MLE. The population moment conditions equal zero at $\theta_0$, and the conditional likelihood is correctly specified. Under identification, GMM and MLE are consistent. Their standard errors should also be appropriate asymptotically because the assumptions used to derive their variance formulas hold.
 
-\paragraph{Model misspecification.} In this scenario, the true outcome is the capped value in equation~\eqref{eq:cap}, while GMM and MLE estimate the uncapped model in equation~\eqref{eq:model}. Thus the observed outcome is no greater than its unconstrained counterpart when the cap binds. I initially expected $\widehat\alpha<\alpha_0$ and $\widehat\phi>\phi_0$, because the derivative of the uncapped conditional mean with respect to $\alpha$ is positive for $A_i>1$ and its derivative with respect to $\phi$ is negative. Albeit these one-parameter derivatives do not by themselves determine the values of $\alpha$ and $\phi$ under the cap.
+\paragraph{Model misspecification.} In this scenario, the true outcome is the capped value in equation~\eqref{eq:cap}, while GMM and MLE estimate the uncapped model in equation~\eqref{eq:model}. Thus the observed outcome is no greater than its unconstrained counterpart when the cap binds. I initially expected $\widehat\alpha<\alpha_0$ and $\widehat\phi>\phi_0$, because the derivative of the uncapped conditional mean with respect to $\alpha$ is positive for $A_i>1$ and its derivative with respect to $\phi$ is negative. However, these one-parameter derivatives do not by themselves determine the values of $\alpha$ and $\phi$ under the cap.
 
-\paragraph{Incorrect shock distribution.} The conditional distribution of $Y_i$ is used in the usual likelihood argument and in the conventional MLE variance formula. A misspecified shock distribution means that the normal likelihood is not the true likelihood, so $\widehat\theta_{MLE}$ is not guaranteed to be consistent and the usual standard errors are not guaranteed to be correct. In this case MLE is called quasi-MLE \citep{StanfordLecture16,RiskHubMisspecification}. GMM's population moment conditions remain valid because $u_i$ is generated independently of $A_i,s_i,K_i$ and has mean zero. For MLE, I will later show that the expected score at the true parameter is also zero under the zero conditional-mean and homoskedasticity assumptions, even when $u_i$ is nonnormal; the proof for this is given in Appendix~\ref{app:robustness}. Thus the normal quasi-MLE can remain consistent for the parameters when the conditional mean and variance are correctly specified, although its conventional standard errors may need a sandwich correction.
+\paragraph{Incorrect shock distribution.} The conditional distribution of $Y_i$ is used in the usual likelihood argument and in the conventional MLE variance formula. A misspecified shock distribution means that the normal likelihood is not the true likelihood, so $\widehat\theta_{MLE}$ is not guaranteed to be consistent and the usual standard errors are not guaranteed to be correct. In this case, MLE is called quasi-MLE \citep{StanfordLecture16,RiskHubMisspecification}. GMM's population moment conditions remain valid because $u_i$ is generated independently of $A_i,s_i,K_i$ and has mean zero. For MLE, I will later show that the expected score at the true parameter is also zero under the zero conditional-mean and homoskedasticity assumptions, even when $u_i$ is nonnormal; I prove this in Appendix~\ref{app:robustness}. Thus the normal quasi-MLE can remain consistent for the parameters when the conditional mean and variance are correctly specified, although its conventional standard errors may need a sandwich correction.
 
 \paragraph{Zero conditional-mean violation.} In this scenario, equation~\eqref{eq:bad-u} makes $\E[u_i\mid A_i,s_i]\ne0$, even though $\E[u_i]=0$. Since $\Var(A_i)=0.12$,
 \begin{equation}
@@ -382,7 +391,39 @@ First, consider the baseline data-generating process. We observe low sample bias
 
 Next, consider the financing-constraint misspecification. I initially predicted negative bias for $\alpha$ and positive bias for $\phi$ based on the partial derivatives of the uncapped conditional mean. The sample biases are similar in magnitude for GMM and MLE across both parameters, but the bias is much larger in magnitude for $\alpha$ than for $\phi$. Firms with higher productivity may be disproportionately affected by the financing constraint because they tend to have higher unconstrained investment and therefore a larger investment-to-capital ratio. The cap may weaken the observed relationship between $A_i$ and $Y_i$, which the estimator can reflect by lowering $\alpha$. The parameter $\phi$ changes the overall scale of predicted investment, while the cap affects only some firms. Its estimate adjusts jointly with $\alpha$, so the one-parameter intuition does not determine the sign of its bias. In the simulation, the bias in $\phi$ is also negative, contrary to my initial prediction. Figures~\ref{fig:alpha_hist} and~\ref{fig:phi_hist} show the estimate distributions.
 
-I expected the incorrect shock distribution to affect MLE, possibly introducing bias and a difference between theoretical standard errors and Monte Carlo standard deviations. GMM's performance is similar to the baseline, with slightly larger sample bias and standard deviation. MLE also reports sample bias and Monte Carlo standard deviations similar to the baseline, with slightly lower bias and slightly higher Monte Carlo standard deviation. This result suggests that MLE may be robust to this shock-distribution misspecification in this model. To further explore this result, I examine the consistency of MLE under misspecification of the error distribution. The expected score vector can be viewed as a population moment condition. If the expected score equals zero under assumptions that do not specify the distribution of \(u_i\), and the Jacobian of the score moments has full column rank, this supports consistency of MLE despite the distributional misspecification. For this model, the argument requires zero conditional mean and homoskedasticity. The details are provided in Appendix~\ref{app:robustness}. This may explain why the sample bias was close to zero in this scenario. Although the error distribution was misspecified, \(u_i\) was still generated independently of the other variables in the model. 
+I expected the incorrect shock distribution to affect MLE, possibly introducing bias and a difference between theoretical standard errors and Monte Carlo standard deviations. GMM's performance is similar to the baseline, with slightly larger sample bias and standard deviation. MLE also reports sample bias and Monte Carlo standard deviations similar to the baseline, with slightly lower bias and slightly higher Monte Carlo standard deviation. The small bias in this scenario motivates the following result about the Gaussian quasi-MLE. Under zero conditional mean and homoskedasticity, its expected score is zero at the true parameter even when the distribution of $u_i$ is nonnormal. A full-rank Jacobian makes the true parameter a locally unique solution to the population score equations. Proposition~\ref{prop:qMLE} states this result; its proof is in Appendix~\ref{app:robustness}.
+
+\begin{proposition}[Consistency of quasi-MLE under error distribution misspecification]
+\label{prop:qMLE}
+Let $\theta_0=(\alpha_0,\phi_0,\sigma_0)'$, and let
+\[
+u_i=A_i^{\alpha_0}-1+s_i-\phi_0Y_i.
+\]
+Suppose
+\[
+\E[u_i\mid A_i,s_i]=0,
+\qquad
+\E[u_i^2\mid A_i,s_i]=\sigma_0^2,
+\]
+with $\phi_0>0$ and $\sigma_0>0$. Then the expected score of the Gaussian quasi-log-likelihood satisfies
+\[
+\E\left[
+\frac{\partial \ell_i(\theta_0)}{\partial\theta}
+\right]=\mathbf{0},
+\]
+independent of the distribution of $u_i$. If the Jacobian
+\[
+G(\theta_0)
+=
+\left.
+\frac{\partial}{\partial\theta'}
+\E\left[
+\frac{\partial \ell_i(\theta)}{\partial\theta}
+\right]
+\right|_{\theta=\theta_0}
+\]
+is nonsingular, then $\theta_0$ is a locally unique solution to the population score equations. Consistency of the quasi-MLE additionally requires that $\theta_0$ uniquely maximizes the population expected quasi-log-likelihood and that standard M-estimation regularity conditions hold.
+\end{proposition}
 
 The fourth scenario generates $u_i$ that violates $\E[Z_iu_i]=0$ and $\E[u_i\mid A_i,s_i]=0$. This violates the identifying conditions used by both GMM and MLE. As expected, both estimators show substantial bias in $\alpha$ and $\phi$. There is also a larger difference between average theoretical standard errors and Monte Carlo standard deviations, suggesting that the baseline variance formulas do not describe sampling variation well under this violation.
 
@@ -403,20 +444,21 @@ Lastly, the subsidy-experiment results are reported in Table~\ref{tab:mc_beta1}.
 \includegraphics[width=\linewidth]{phi_hist.png}
 \end{figure}
 
+\clearpage
 \section{Conclusion}
 
-This project compares the performance of GMM and MLE across several data-generating scenarios. Under the baseline specification, both estimators perform similarly, with MLE showing modestly lower Monte Carlo standard deviation in this simulation. This is consistent with the asymptotic efficiency of MLE when it correctly specifies the distribution of the error term. 
+This project compares the performance of GMM and MLE across several data-generating scenarios. Under the baseline specification, both estimators perform similarly, with MLE showing modestly lower Monte Carlo standard deviation in this simulation. This is consistent with the asymptotic efficiency of MLE when it correctly specifies the distribution of the error term.
 
 The financing-constraint scenario shows that both estimators can be biased when they estimate an unconstrained model using data generated with a constraint. In this simulation, both estimates of $\alpha$ and $\phi$ are biased downward, with a larger bias for $\alpha$. One possible explanation is that the constraint disproportionately affects firms with higher productivity, weakening the observed relationship between productivity and investment. The estimates of $\alpha$ and $\phi$ adjust jointly, however, so the partial derivatives of the uncapped model alone cannot predict the direction of both biases. This is important to consider when using GMM and MLE on observed data. Model misspecifications may have drastically different effects on the bias of parameters depending on the relationship of the parameters with the outcome and other variables in the model. The way a misspecification interacts with estimates for parameters of interest is often not easily predicted, so it is important for papers to be transparent about the level of uncertainty in their structural estimates due to misspecification.
 
-The nonnormal-shock scenario suggests that MLE can remain centered near the true parameters when the conditional mean and variance assumptions hold, even if the error distribution is not normal. The score argument in the appendix supports this result under zero conditional mean, and homoskedasticity. This does not mean that the usual normal-based standard errors remain valid under nonnormality; a robust variance calculation may be needed. By contrast, when the zero conditional-mean assumption is violated, both GMM and MLE show substantial bias, consistent with the failure of their baseline identifying conditions.
+The nonnormal-shock scenario suggests that MLE can remain centered near the true parameters when the conditional mean and variance assumptions hold, even if the error distribution is not normal. The score argument in the appendix supports this result under zero conditional mean and homoskedasticity. This does not mean that the usual normal-based standard errors remain valid under nonnormality; a robust variance calculation may be needed. By contrast, when the zero conditional-mean assumption is violated, both GMM and MLE show substantial bias, consistent with the failure of their baseline identifying conditions.
 
 In the randomized subsidy experiment, GMM and MLE are more precise than treatment-only OLS in the reported simulation. The structural estimators use productivity information to separate its contribution to investment from the effect of the subsidy. This precision advantage comes with greater reliance on the structural model being appropriately specified, while the reduced-form OLS estimate relies on random treatment assignment.
 
 These results raise several questions for further research. Under what broader conditions does the quasi-MLE remain consistent when the assumed error distribution is incorrect? Under what assumptions is quasi-MLE consistent across different classes of structural models, and how do those assumptions help determine when it is appropriate to use? How does the precision advantage of structural estimation change as the model becomes more misspecified? Future work could examine these questions across alternative data-generating processes and compare structural estimates with reduced-form estimates that make fewer assumptions about the mechanisms behind the treatment effect.
 
 \section{Appendix}
-\subsection{Proof of Consistency of MLE Under Error Distribution Misspecification}
+\subsection{Proof of Proposition~\ref{prop:qMLE}}
 \label{app:robustness}
 
 Let
